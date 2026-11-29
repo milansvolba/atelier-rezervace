@@ -6,6 +6,13 @@ Historie do 13. 8. 2026 je zpětně sepsaná souhrnně (podle dokončených úko
 
 ---
 
+## 2026-11-29 — Admin: okno Objednávky a menu Správa (PR #88, čeká na sloučení Milanem)
+- **Proč:** objednávky byly rozházené (přihlášky v termínech, poukazy v boxu), chybělo jedno místo s kontakty a akcemi. Horní lišta admina zabírala moc místa.
+- **Co:** okno **Objednávky** (jen admin, jen čtení dat): online zaplacené kurzy a poukazy, ne členství. Filtry Aktivní / Archiv / Vše, kurzy / poukazy, hledání. Detail: kontakt, adresa, termín, přihláška, poukaz, doklad. Akce: napsat e-mail, zavolat, otevřít termín, platba ve Stripe, u poukazu PDF / poslat znovu / uplatnit, u přihlášky storno s vratkou (stejné API jako v detailu termínu). Archiv = kurz po termínu, stornovaný nebo se smazaným termínem, poukaz uplatněný, propadlý, nebo plně vrácená platba.
+- **Technicky:** `GET /api/admin/objednavky`, `lib/orders.ts` (jen SELECT z `payments` + přihlášky, termíny, poukazy), `components/OrdersPanel.tsx`. Bez změny databáze.
+- **Menu Správa ▾** v horní liště: Objednávky, Účty (s odznakem žádostí), E-maily, Slevové kódy, Odkud nás znají, Ceník. Jméno přihlášeného a Odhlásit zůstávají venku.
+- **Ověřeno:** SELECT na produkční databázi (jen čtení, vrátil skutečné objednávky), UI v prohlížeči na 390 a 1280 px s napodobeným API (menu, filtry, rozbalení, archiv, bez vodorovného přetékání). Po sloučení čeká na pohled Milana na živých datech.
+
 ## 2026-11-24 — Kurzy: třetí box „Extra workshop“ (Krmítka), sám zmizí 11. 12. ve 14:00 (web)
 
 Na `/kurzy` je pod dvěma kurzy široký zlatý box s fotkou, štítkem „Extra workshop“, cenou a volnými místy z `/api/courses` (hledá termín s „krmítk“ v názvu). Zobrazuje se jen do 11. 12. 2026 14:00 (pražský čas), pak zmizí sám. Plný termín = místo tlačítka „Termín je plný“. Texty `krmbox_*` a fotka `krmitka_hero_image` jsou editovatelné. Soubory: `kurzy.php`, `styles.css` (sekce „Kurzy: třetí box“). Ověřeno naživo na počítači i mobilu (390 px, bez vodorovného posunu). Texty jsou návrh ke schválení. Nápad: obecné automatické vypsání jednorázových workshopů z rezervačního systému (zatím jen Krmítka natvrdo).
