@@ -13,6 +13,10 @@ Historie do 13. 8. 2026 je zpětně sepsaná souhrnně (podle dokončených úko
 - **Menu Správa ▾** v horní liště: Objednávky, Účty (s odznakem žádostí), E-maily, Slevové kódy, Odkud nás znají, Ceník. Jméno přihlášeného a Odhlásit zůstávají venku.
 - **Ověřeno:** SELECT na produkční databázi (jen čtení, vrátil skutečné objednávky), UI v prohlížeči na 390 a 1280 px s napodobeným API (menu, filtry, rozbalení, archiv, bez vodorovného přetékání). Po sloučení čeká na pohled Milana na živých datech.
 
+## 2026-11-29 — Reference a recenze: přejmenování stránky + první recenze z Google Map (web)
+
+Stránka `/reference` se jmenuje „Reference a recenze“ (štítek, titulek, patička, odkazy „Všechny reference a recenze“ na Kurzech); adresa zůstává. `inc/content.php`: karet referencí je až 6 (dřív 4), nový volitelný klíč `testimonialN_url` = odkaz „Recenze na Google Mapách ›“ pod kartou. `reference.php`: zlatá karta „Napište nám recenzi“ (klíč `reference_google_url` = přímý odkaz na psaní recenze, zatím odkaz na kartu ateliéru na Google Mapách). Přidána recenze Štefana K. (karta 5, celý text z Google Map se souhlasem). Richard N. (jen hvězdy, bez textu) nepřidán. Nasazeno ručně přes FTP (`content.php`, `reference.php`, `styles.css`, `data/content.json`), ověřeno naživo na počítači i mobilu. Texty jsou návrh ke schválení. Pozn.: `admin.php` má pole jen pro reference 1–4, 5 a 6 se upravují přímo na stránce.
+
 ## 2026-11-24 — Kurzy: třetí box „Extra workshop“ (Krmítka), sám zmizí 11. 12. ve 14:00 (web)
 
 Na `/kurzy` je pod dvěma kurzy široký zlatý box s fotkou, štítkem „Extra workshop“, cenou a volnými místy z `/api/courses` (hledá termín s „krmítk“ v názvu). Zobrazuje se jen do 11. 12. 2026 14:00 (pražský čas), pak zmizí sám. Plný termín = místo tlačítka „Termín je plný“. Texty `krmbox_*` a fotka `krmitka_hero_image` jsou editovatelné. Soubory: `kurzy.php`, `styles.css` (sekce „Kurzy: třetí box“). Ověřeno naživo na počítači i mobilu (390 px, bez vodorovného posunu). Texty jsou návrh ke schválení. Nápad: obecné automatické vypsání jednorázových workshopů z rezervačního systému (zatím jen Krmítka natvrdo).
