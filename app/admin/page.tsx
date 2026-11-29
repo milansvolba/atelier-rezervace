@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Booking,
   CourseSignup,
@@ -22,6 +22,7 @@ import { windowsOnDate, restrictedInWindow } from "@/lib/prep";
 import { VOUCHER_COURSES, COURSE_TYPE_NONE, courseTypeKey, centralCoursePrice } from "@/lib/pricing";
 import { addressLine, idsLine, icoMissing } from "@/lib/invoiceFormat";
 import PromoAdmin from "@/components/PromoAdmin";
+import OrdersPanel from "@/components/OrdersPanel";
 
 type ViewMode = "day" | "week" | "month" | "quarter" | "year";
 type Role = "admin" | "member";
@@ -1718,6 +1719,22 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
   }
   const [showEmails, setShowEmails] = useState(false);
   const [showPromo, setShowPromo] = useState(false);
+  const [showOrders, setShowOrders] = useState(false);
+  const [adminMenu, setAdminMenu] = useState(false);
+  const adminMenuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!adminMenu) return;
+    const onDown = (e: MouseEvent) => {
+      if (adminMenuRef.current && !adminMenuRef.current.contains(e.target as Node)) setAdminMenu(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setAdminMenu(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [adminMenu]);
   const [showReferral, setShowReferral] = useState(false);
   const [members, setMembers] = useState<AppUser[]>([]);
   const [matchedMemberId, setMatchedMemberId] = useState<string | null>(null);
@@ -2036,40 +2053,56 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
             {session.name} · {isAdmin ? "admin" : "člen"}
           </span>
           {isAdmin && (
-            <button onClick={() => setShowMembers(true)} className="text-sm text-gray-500 hover:text-gray-800">
-              Účty
-              {memberRequestNames.length > 0 && (
-                <span className="ml-1 inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 rounded-full bg-amber-500 text-white text-xs font-bold">
-                  {memberRequestNames.length}
-                </span>
+            <div className="relative" ref={adminMenuRef}>
+              <button
+                onClick={() => setAdminMenu((o) => !o)}
+                aria-haspopup="menu"
+                aria-expanded={adminMenu}
+                className="text-sm text-gray-500 hover:text-gray-800 inline-flex items-center gap-1"
+              >
+                Správa
+                {memberRequestNames.length > 0 && (
+                  <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 rounded-full bg-amber-500 text-white text-xs font-bold">
+                    {memberRequestNames.length}
+                  </span>
+                )}
+                <span aria-hidden="true" className="text-[10px]">▾</span>
+              </button>
+              {adminMenu && (
+                <div role="menu" className="absolute right-0 z-40 mt-2 w-56 rounded-lg border border-gray-200 bg-white py-1 shadow-lg text-sm">
+                  {([
+                    ["Objednávky", () => setShowOrders(true), 0],
+                    ["Účty", () => setShowMembers(true), memberRequestNames.length],
+                    ["E-maily", () => setShowEmails(true), 0],
+                    ["Slevové kódy", () => setShowPromo(true), 0],
+                    ["Odkud nás znají", () => setShowReferral(true), 0],
+                  ] as [string, () => void, number][]).map(([label, fn, n]) => (
+                    <button
+                      key={label}
+                      role="menuitem"
+                      onClick={() => {
+                        setAdminMenu(false);
+                        fn();
+                      }}
+                      className="flex w-full items-center justify-between px-4 py-2.5 text-left text-gray-700 hover:bg-gray-50"
+                    >
+                      {label}
+                      {n > 0 && <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 rounded-full bg-amber-500 text-white text-xs font-bold">{n}</span>}
+                    </button>
+                  ))}
+                  <a
+                    role="menuitem"
+                    href="https://github.com/milansvolba/atelier-rezervace/edit/main/lib/cenik.ts"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Otevře ceník na GitHubu k úpravě (ceny kurzů a odlitků)"
+                    className="flex w-full items-center px-4 py-2.5 text-gray-700 hover:bg-gray-50"
+                  >
+                    Ceník ↗
+                  </a>
+                </div>
               )}
-            </button>
-          )}
-          {isAdmin && (
-            <button onClick={() => setShowEmails(true)} className="text-sm text-gray-500 hover:text-gray-800">
-              E-maily
-            </button>
-          )}
-          {isAdmin && (
-            <button onClick={() => setShowPromo(true)} className="text-sm text-gray-500 hover:text-gray-800">
-              Slevové kódy
-            </button>
-          )}
-          {isAdmin && (
-            <a
-              href="https://github.com/milansvolba/atelier-rezervace/edit/main/lib/cenik.ts"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Otevře ceník na GitHubu k úpravě (ceny kurzů a odlitků)"
-              className="text-sm text-gray-500 hover:text-gray-800"
-            >
-              Ceník
-            </a>
-          )}
-          {isAdmin && (
-            <button onClick={() => setShowReferral(true)} className="text-sm text-gray-500 hover:text-gray-800">
-              Odkud nás znají
-            </button>
+            </div>
           )}
           {!isAdmin && !session.membershipFree && (
             <a href="/api/membership/manage" className="text-sm text-gray-500 hover:text-gray-800">
@@ -2810,6 +2843,18 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
       )}
       {showEmails && <EmailsPanel onClose={() => setShowEmails(false)} />}
       {showPromo && <PromoAdmin onClose={() => setShowPromo(false)} />}
+      {showOrders && (
+        <OrdersPanel
+          onClose={() => setShowOrders(false)}
+          onOpenTerm={(id) => {
+            const b = bookings.find((x) => x.id === id);
+            if (b) {
+              setShowOrders(false);
+              setDetailBooking(b);
+            }
+          }}
+        />
+      )}
       {showReferral && <ReferralStatsPanel onClose={() => setShowReferral(false)} />}
 
     {toastMsg && (
