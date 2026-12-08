@@ -6,6 +6,11 @@ Historie do 13. 8. 2026 je zpětně sepsaná souhrnně (podle dokončených úko
 
 ---
 
+## 2026-12-08 — Admin na mobilu: týden jako přehled po dnech (PR čeká na sloučení Milanem)
+- **Proč:** týdenní tabulka (7 úzkých sloupců) se na mobilu musela posouvat do strany a těžko se četla. Podle doporučení pro mobilní tabulky (Nielsen Norman Group, Smashing Magazine: místo tabulky seznam, ukázat jen to podstatné) se na mobilu ukazuje seznam dnů.
+- **Co:** na mobilu (pod 640 px) pohled Týden = karta pro každý den, v ní jen obsazená místa s časem (volné se nevypisují, prázdný den = „Vše volno“; akce na celý ateliér = jeden řádek „Celý ateliér“). Klepnutí na řádek dělá totéž co dřív na buňku tabulky; „Otevřít den“ přepne na denní pohled. Řádky jsou aspoň 44 px vysoké, písmo 16 px. Na monitoru zůstává tabulka beze změny.
+- **Ověřeno:** v prohlížeči s napodobeným API na 360 px (bez vodorovného posouvání) a 1280 px (tabulka beze změny). Na skutečném telefonu zatím ne.
+
 ## 2026-12-08 — Admin na mobilu: menu Správa se vejde na displej a je větší (PR čeká na sloučení Milanem)
 - **Proč:** rozbalené menu Správa bylo na mobilu uříznuté vlevo (nešly přečíst názvy) a písmo v horním pruhu bylo pro Milana špatně čitelné.
 - **Co:** na mobilu se menu roztáhne přes šířku displeje a má větší písmo i řádky; pruh Den/Týden/Měsíc…, jméno, Správa a Odhlásit mají větší písmo a tmavší barvu. Na monitoru beze změny.

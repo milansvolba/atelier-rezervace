@@ -2026,6 +2026,54 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
     }
   }
 
+  const weekCell = (r: ResourceId, i: number) => {
+        const d = addDays(startOfWeekMon(anchor), i);
+        const dISO = iso(d);
+        const eff = effectiveStatus(r, dISO, bookings);
+        // Příprava/úklid kolem akce na celý ateliér: člen vidí poznámku a smí jen stoly, admin smí vše.
+        const wins = windowsOnDate(bookings, dISO);
+        const prepKinds = wins.length > 0 && eff.kind !== "confirmed" && eff.kind !== "blocked";
+        const prepLocked = prepKinds && restrictedInWindow(isAdmin ? "admin" : "member", r);
+        const prepLabel = wins.some((w) => w.kind === "cleanup") ? "probíhá úklid" : "příprava";
+        const prepTime = wins.map((w) => `${w.start}–${w.end}`).join(", ");
+        const cellText =
+          prepLocked
+            ? prepLabel
+            : eff.kind === "confirmed"
+            ? eff.items.map((b) => `${b.startTime}–${b.endTime}`).join(", ")
+            : eff.kind === "blocked"
+            ? `${eff.by.startTime}–${eff.by.endTime}`
+            : eff.kind === "pending"
+            ? "čeká"
+            : "";
+        const hoverTitle =
+          prepKinds
+            ? `${prepLabel} (${prepTime})${prepLocked ? "" : isAdmin ? " — jako admin můžeš rezervovat i tak" : " — stoly rezervovat můžeš"}`
+            : eff.kind === "confirmed"
+            ? eff.items.map((b) => `${b.title} ${b.startTime}–${b.endTime}`).join(", ")
+            : eff.kind === "blocked"
+            ? `Blokováno (${RESOURCE_LABELS[eff.by.resource]} ${eff.by.startTime}–${eff.by.endTime})`
+            : eff.kind === "pending"
+            ? "Čeká na schválení"
+            : "volno — klik pro rezervaci";
+    const onClick = () => {
+      if (eff.kind === "confirmed" && eff.items.length === 1) {
+        setDetailBooking(eff.items[0]);
+        return;
+      }
+      if (eff.kind === "blocked") {
+        setDetailBooking(eff.by);
+        return;
+      }
+      if (prepLocked) {
+        toast(`${prepLabel} ateliéru (${prepTime}) — v tuto dobu lze rezervovat jen stoly.`);
+        return;
+      }
+      setQuickAdd({ resource: r, date: dISO });
+    };
+    return { d, dISO, eff, prepLocked, cellText, hoverTitle, onClick };
+  };
+
   const showQuickBlocks = form.resource === "pingpong" || form.resource === "klubovna";
 
   return (
@@ -2619,7 +2667,48 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
       )}
 
       {view === "week" && (
-        <div className="bg-white border border-gray-200 rounded-xl p-5 overflow-x-auto">
+        <div className="sm:hidden space-y-3">
+          {Array.from({ length: 7 }).map((_, i) => {
+            const d = addDays(startOfWeekMon(anchor), i);
+            const all = PHYSICAL_RESOURCES.map((r) => ({ r, c: weekCell(r, i) })).filter(({ c }) => c.eff.kind !== "free" || c.prepLocked);
+            // Když je celý ateliér obsazený stejně (akce na celý ateliér), ukážeme jeden řádek místo pěti.
+            const whole =
+              all.length === PHYSICAL_RESOURCES.length &&
+              all.every(({ c }) => c.cellText === all[0].c.cellText && c.eff.kind === all[0].c.eff.kind);
+            const rows = whole ? [{ r: all[0].r, c: all[0].c, label: "Celý ateliér" }] : all.map((x) => ({ ...x, label: RESOURCE_LABELS[x.r] }));
+            return (
+              <section key={i} className="bg-white border border-gray-200 rounded-xl p-4">
+                <button onClick={() => goto("day", d)} className="flex w-full items-center justify-between text-left text-lg font-medium h-10">
+                  <span>{DAY_NAMES_MON_FIRST[i]} {d.getDate()}. {d.getMonth() + 1}.</span>
+                  <span className="text-sm text-gray-600 font-normal">Otevřít den ›</span>
+                </button>
+                {rows.length === 0 ? (
+                  <p className="text-base text-gray-600 pb-1">Vše volno</p>
+                ) : (
+                  <ul className="space-y-2 pt-1">
+                    {rows.map(({ r, c, label }) => (
+                      <li key={r}>
+                        <button
+                          onClick={c.onClick}
+                          className={`flex w-full items-center justify-between gap-3 rounded-md px-3 min-h-[44px] text-base text-left ${
+                            c.prepLocked ? "bg-cal-prep text-gray-700" : cellClasses(c.eff.kind)
+                          }`}
+                        >
+                          <span>{label}</span>
+                          <span className="font-medium">{c.cellText}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            );
+          })}
+        </div>
+      )}
+
+      {view === "week" && (
+        <div className="hidden sm:block bg-white border border-gray-200 rounded-xl p-5 overflow-x-auto">
           <table className="w-full text-base sm:text-sm border-collapse min-w-[640px]">
             <thead>
               <tr>
@@ -2641,53 +2730,11 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                 <tr key={r}>
                   <td className="text-base sm:text-sm py-1 pr-2 whitespace-nowrap">{RESOURCE_LABELS[r]}</td>
                   {Array.from({ length: 7 }).map((_, i) => {
-                    const d = addDays(startOfWeekMon(anchor), i);
-                    const dISO = iso(d);
-                    const eff = effectiveStatus(r, dISO, bookings);
-                    // Příprava/úklid kolem akce na celý ateliér: člen vidí poznámku a smí jen stoly, admin smí vše.
-                    const wins = windowsOnDate(bookings, dISO);
-                    const prepKinds = wins.length > 0 && eff.kind !== "confirmed" && eff.kind !== "blocked";
-                    const prepLocked = prepKinds && restrictedInWindow(isAdmin ? "admin" : "member", r);
-                    const prepLabel = wins.some((w) => w.kind === "cleanup") ? "probíhá úklid" : "příprava";
-                    const prepTime = wins.map((w) => `${w.start}–${w.end}`).join(", ");
-                    const cellText =
-                      prepLocked
-                        ? prepLabel
-                        : eff.kind === "confirmed"
-                        ? eff.items.map((b) => `${b.startTime}–${b.endTime}`).join(", ")
-                        : eff.kind === "blocked"
-                        ? `${eff.by.startTime}–${eff.by.endTime}`
-                        : eff.kind === "pending"
-                        ? "čeká"
-                        : "";
-                    const hoverTitle =
-                      prepKinds
-                        ? `${prepLabel} (${prepTime})${prepLocked ? "" : isAdmin ? " — jako admin můžeš rezervovat i tak" : " — stoly rezervovat můžeš"}`
-                        : eff.kind === "confirmed"
-                        ? eff.items.map((b) => `${b.title} ${b.startTime}–${b.endTime}`).join(", ")
-                        : eff.kind === "blocked"
-                        ? `Blokováno (${RESOURCE_LABELS[eff.by.resource]} ${eff.by.startTime}–${eff.by.endTime})`
-                        : eff.kind === "pending"
-                        ? "Čeká na schválení"
-                        : "volno — klik pro rezervaci";
+                    const { eff, prepLocked, cellText, hoverTitle, onClick } = weekCell(r, i);
                     return (
                       <td key={i} className="p-1">
                         <button
-                          onClick={() => {
-                            if (eff.kind === "confirmed" && eff.items.length === 1) {
-                              setDetailBooking(eff.items[0]);
-                              return;
-                            }
-                            if (eff.kind === "blocked") {
-                              setDetailBooking(eff.by);
-                              return;
-                            }
-                            if (prepLocked) {
-                              toast(`${prepLabel} ateliéru (${prepTime}) — v tuto dobu lze rezervovat jen stoly.`);
-                              return;
-                            }
-                            setQuickAdd({ resource: r, date: dISO });
-                          }}
+                          onClick={onClick}
                           title={hoverTitle}
                           className={`w-full h-10 rounded-md text-xs sm:text-[11px] px-1 flex items-center justify-center text-center overflow-hidden ${
                             prepLocked ? "bg-cal-prep text-gray-700 sm:text-gray-500" : cellClasses(eff.kind)
