@@ -2031,19 +2031,19 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
   return (
     <main className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <div className="flex gap-1 bg-gray-100 rounded-md p-1 text-xs">
+        <div className="flex gap-1 bg-gray-100 rounded-md p-1 text-sm sm:text-xs">
           {(["day", "week", "month", "quarter", "year"] as ViewMode[]).map((v) => (
             <button
               key={v}
               onClick={() => setView(v)}
-              className={`h-7 px-2.5 rounded ${view === v ? "bg-white shadow-sm font-medium" : "text-gray-500"}`}
+              className={`h-10 sm:h-7 px-2 sm:px-2.5 rounded ${view === v ? "bg-white shadow-sm font-medium" : "text-gray-500"}`}
             >
               {v === "day" ? "Den" : v === "week" ? "Týden" : v === "month" ? "Měsíc" : v === "quarter" ? "Kvartál" : "Rok"}
             </button>
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="flex items-center gap-1 text-xs text-gray-400">
+          <span className="flex items-center gap-1 text-sm sm:text-xs text-gray-600 sm:text-gray-400">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -2065,7 +2065,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                 onClick={() => setAdminMenu((o) => !o)}
                 aria-haspopup="menu"
                 aria-expanded={adminMenu}
-                className="text-sm text-gray-500 hover:text-gray-800 inline-flex items-center gap-1"
+                className="text-base sm:text-sm text-gray-700 sm:text-gray-500 hover:text-gray-800 inline-flex items-center gap-1 h-10 sm:h-auto"
               >
                 Správa
                 {memberRequestNames.length > 0 && (
@@ -2076,7 +2076,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                 <span aria-hidden="true" className="text-[10px]">▾</span>
               </button>
               {adminMenu && (
-                <div role="menu" className="absolute right-0 z-40 mt-2 w-56 rounded-lg border border-gray-200 bg-white py-1 shadow-lg text-sm">
+                <div role="menu" className="fixed left-3 right-3 sm:absolute sm:left-auto sm:right-0 z-40 mt-2 sm:w-56 rounded-lg border border-gray-200 bg-white py-1 shadow-lg text-lg sm:text-sm">
                   {([
                     ["Objednávky", () => setShowOrders(true), 0],
                     ["Účty", () => setShowMembers(true), memberRequestNames.length],
@@ -2091,7 +2091,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                         setAdminMenu(false);
                         fn();
                       }}
-                      className="flex w-full items-center justify-between px-4 py-2.5 text-left text-gray-700 hover:bg-gray-50"
+                      className="flex w-full items-center justify-between px-4 py-3.5 sm:py-2.5 text-left text-gray-800 hover:bg-gray-50"
                     >
                       {label}
                       {n > 0 && <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 rounded-full bg-brand-accent text-brand-navy text-xs font-bold">{n}</span>}
@@ -2103,7 +2103,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                     target="_blank"
                     rel="noopener noreferrer"
                     title="Otevře ceník na GitHubu k úpravě (ceny kurzů a odlitků)"
-                    className="flex w-full items-center px-4 py-2.5 text-gray-700 hover:bg-gray-50"
+                    className="flex w-full items-center px-4 py-3.5 sm:py-2.5 text-gray-800 hover:bg-gray-50"
                   >
                     Ceník ↗
                   </a>
@@ -2112,11 +2112,11 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
             </div>
           )}
           {!isAdmin && !session.membershipFree && (
-            <a href="/api/membership/manage" className="text-sm text-gray-500 hover:text-gray-800">
+            <a href="/api/membership/manage" className="text-base sm:text-sm text-gray-700 sm:text-gray-500 hover:text-gray-800">
               Členství
             </a>
           )}
-          <button onClick={onLogout} className="text-sm text-gray-500 hover:text-gray-800">
+          <button onClick={onLogout} className="text-base sm:text-sm text-gray-700 sm:text-gray-500 hover:text-gray-800 h-10 sm:h-auto">
             Odhlásit
           </button>
         </div>

@@ -6,6 +6,11 @@ Historie do 13. 8. 2026 je zpětně sepsaná souhrnně (podle dokončených úko
 
 ---
 
+## 2026-12-08 — Admin na mobilu: menu Správa se vejde na displej a je větší (PR čeká na sloučení Milanem)
+- **Proč:** rozbalené menu Správa bylo na mobilu uříznuté vlevo (nešly přečíst názvy) a písmo v horním pruhu bylo pro Milana špatně čitelné.
+- **Co:** na mobilu se menu roztáhne přes šířku displeje a má větší písmo i řádky; pruh Den/Týden/Měsíc…, jméno, Správa a Odhlásit mají větší písmo a tmavší barvu. Na monitoru beze změny.
+- **Ověřeno:** v prohlížeči s napodobeným API na šířce 360 px (menu celé vidět, nic nepřetéká) a 1280 px (beze změny). Na skutečném telefonu zatím ne.
+
 ## 2026-12-08 — Admin: viditelné potvrzení po zapsání rezervace (PR čeká na sloučení Milanem)
 - **Proč:** Milan po zapsání rezervace neviděl žádné potvrzení. Dosavadní hláška „Termín uložen“ byla jen malá a na 4 s dole uprostřed obrazovky, daleko od tlačítka a při neodmítnutých cookies pod cookie lištou.
 - **Co:** vedle tlačítka „Zapsat rezervaci“ se na 8 s ukáže zelené „✓ Uloženo: název (datum, čas)“; dolní hláška je výš a nad cookie lištou. Ukládání ani databáze beze změny.
