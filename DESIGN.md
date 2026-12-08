@@ -350,6 +350,7 @@ Při tvorbě nebo úpravě stránky, komponenty či textu pro Ateliér:
 - Hodnoty tokenů jsou převzaté z produkčního `styles.css` (24. 10. 2026). Při změně CSS se mění i tady.
 
 ### Změny
+- 2026-12-08: rezervační aplikace (rezervace.ateliernapobrezi.cz) převzala tokeny webu: neutrální škála šedé = barvy webu, pole 8 px, karty 14 px, primární tlačítko `.btn-primary` (zlaté, text `navy`, pill), fokus 2 px `sea`, nadpisy Comfortaa. Barvy kalendáře (`cal.*`): volno #e3ede9, rezervováno #aebfba, příprava a úklid #e3e3e1 se šikmými pruhy, čeká na schválení #f0dba9 s textem #6c5319. Stav je vždy i v legendě a v textu, ne jen barvou.
 - 2026-11-15: nová sekce 10 Tištěné materiály (obecná pravidla pro tisk a PDF, dárkový poukaz).
 - 2026-10-25: stavy kalendáře opraveny podle kódu (tři veřejné stavy + příprava a úklid), upřesněn postup pro CMS pole a tlačítka, doplněny další překlepy z `content.json`.
 - 2026-10-24: první verze, sestavená z auditu živého webu a rezervačního systému.

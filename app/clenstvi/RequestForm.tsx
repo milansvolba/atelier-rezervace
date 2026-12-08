@@ -41,7 +41,7 @@ export default function RequestForm() {
     );
   }
 
-  const field = "mt-1 w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline focus:outline-2 focus:outline-[#2f4a4a]";
+  const field = "mt-1 w-full border border-brand-inkSoft/60 rounded-md px-3 py-2 text-sm focus:outline focus:outline-2 focus:outline-[#2f4a4a]";
   return (
     <form onSubmit={submit} className="space-y-3">
       <label className="block text-sm">
@@ -117,7 +117,7 @@ export default function RequestForm() {
       )}
       <button
         disabled={state === "sending"}
-        className="block w-full text-center bg-black text-white rounded-md py-3 font-semibold hover:bg-gray-800 disabled:opacity-50"
+        className="block w-full text-center py-3 font-semibold disabled:opacity-50 btn-primary"
       >
         {state === "sending" ? "Odesílám…" : "Chci do klubu"}
       </button>

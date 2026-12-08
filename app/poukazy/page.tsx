@@ -157,7 +157,7 @@ export default function PoukazyPage() {
     setBusy(false);
   }
 
-  const input = "mt-1 w-full h-10 border border-gray-300 rounded-md px-2";
+  const input = "mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2";
 
   if (result === "firma") {
     return (
@@ -165,7 +165,7 @@ export default function PoukazyPage() {
         <div className="bg-white border border-gray-200 rounded-xl p-6 space-y-3">
           <h1 className="text-xl font-semibold">Děkujeme za poptávku</h1>
           <p className="text-sm text-gray-700">Ozveme se vám s nabídkou a fakturou nejpozději do tří pracovních dní, většinou to stihneme ještě týž den. Potvrzení vám právě posíláme e-mailem.</p>
-          <a href="https://ateliernapobrezi.cz" className="block text-center bg-black text-white rounded-md py-3 font-semibold hover:bg-gray-800">
+          <a href="https://ateliernapobrezi.cz" className="block text-center py-3 font-semibold btn-primary">
             Zpátky na web
           </a>
         </div>
@@ -181,7 +181,7 @@ export default function PoukazyPage() {
           <p className="text-sm text-gray-700">Kód poukazu a návod, jak ho uplatnit, vám právě posíláme e-mailem. Pokud nic nedorazí do pár minut, mrkněte do nevyžádané pošty.</p>
           <a
             href="https://ateliernapobrezi.cz"
-            className="block text-center bg-black text-white rounded-md py-3 font-semibold hover:bg-gray-800"
+            className="block text-center py-3 font-semibold btn-primary"
           >
             Zpátky na web
           </a>
@@ -216,9 +216,9 @@ export default function PoukazyPage() {
         <div>
           <p className="text-sm font-medium mb-1">Pro kolik osob</p>
           <div className="flex items-center gap-3">
-            <button type="button" aria-label="Méně osob" disabled={people <= 1} onClick={() => { setPeople(people - 1); setBookingId(""); }} className="h-10 w-10 rounded-md border border-gray-300 text-lg disabled:opacity-40">−</button>
+            <button type="button" aria-label="Méně osob" disabled={people <= 1} onClick={() => { setPeople(people - 1); setBookingId(""); }} className="h-10 w-10 rounded-full border border-brand-inkSoft/50 text-lg disabled:opacity-40">−</button>
             <span className="text-xl font-semibold w-8 text-center">{people}</span>
-            <button type="button" aria-label="Více osob" disabled={people >= 6} onClick={() => { setPeople(people + 1); setBookingId(""); }} className="h-10 w-10 rounded-md border border-gray-300 text-lg disabled:opacity-40">+</button>
+            <button type="button" aria-label="Více osob" disabled={people >= 6} onClick={() => { setPeople(people + 1); setBookingId(""); }} className="h-10 w-10 rounded-full border border-brand-inkSoft/50 text-lg disabled:opacity-40">+</button>
           </div>
           <p className="text-xs text-gray-500 mt-1">Čím víc osob, tím větší skupinová sleva (od 2 osob).</p>
           {people >= 6 && (
@@ -237,9 +237,9 @@ export default function PoukazyPage() {
           <div className="text-sm rounded-md border border-gray-200 p-3 space-y-2">
             <p>Betonové odlitky (+{course.castingPrice} Kč za kus). Kolik jich chcete?</p>
             <div className="flex items-center gap-3">
-              <button type="button" aria-label="Méně odlitků" disabled={castings <= 0} onClick={() => setCastings(Math.max(0, castings - 1))} className="h-9 w-9 rounded-md border border-gray-300 text-lg disabled:opacity-40">−</button>
+              <button type="button" aria-label="Méně odlitků" disabled={castings <= 0} onClick={() => setCastings(Math.max(0, castings - 1))} className="h-9 w-9 rounded-full border border-brand-inkSoft/50 text-lg disabled:opacity-40">−</button>
               <span className="text-lg font-semibold w-8 text-center">{Math.min(castings, people)}</span>
-              <button type="button" aria-label="Více odlitků" disabled={castings >= people} onClick={() => setCastings(Math.min(people, castings + 1))} className="h-9 w-9 rounded-md border border-gray-300 text-lg disabled:opacity-40">+</button>
+              <button type="button" aria-label="Více odlitků" disabled={castings >= people} onClick={() => setCastings(Math.min(people, castings + 1))} className="h-9 w-9 rounded-full border border-brand-inkSoft/50 text-lg disabled:opacity-40">+</button>
               <button type="button" onClick={() => setCastings(people)} className="text-xs underline">pro každého</button>
             </div>
           </div>
@@ -311,7 +311,7 @@ export default function PoukazyPage() {
                 <input className={input + " uppercase"} placeholder="SLEVA-XXXX-XXXX" autoComplete="off" maxLength={40} value={promoInput} onChange={(e) => setPromoInput(e.target.value)} />
               </label>
               {promoErr && <p className="text-sm text-red-700">{promoErr}</p>}
-              <button type="button" disabled={busy || !promoInput.trim()} onClick={checkPromo} className="h-9 px-4 rounded-md border border-gray-300 text-sm disabled:opacity-50">
+              <button type="button" disabled={busy || !promoInput.trim()} onClick={checkPromo} className="h-9 px-4 rounded-full border border-brand-inkSoft/50 text-sm disabled:opacity-50">
                 Použít kód
               </button>
             </>
@@ -339,7 +339,7 @@ export default function PoukazyPage() {
         </div>
 
         {error && <p className="text-sm text-red-700">{error}</p>}
-        <button disabled={busy} className="h-10 px-5 rounded-md bg-gray-900 text-white text-sm disabled:opacity-60">
+        <button disabled={busy} className="h-10 px-5 text-sm disabled:opacity-60 btn-primary">
           {busy ? (billing.isCompany ? "Odesílám…" : "Přesměrovávám na platbu…") : billing.isCompany ? "Odeslat poptávku" : "Objednat a zaplatit " + kc(price.total)}
         </button>
         <p className="text-xs text-gray-500">Platba proběhne na zabezpečené stránce Stripe. Poukaz vám přijde e-mailem hned po zaplacení.</p>

@@ -6,6 +6,12 @@ Historie do 13. 8. 2026 je zpětně sepsaná souhrnně (podle dokončených úko
 
 ---
 
+## 2026-12-08 — Rezervační aplikace v designu webu: zákaznické stránky + admin (PR čeká na sloučení Milanem)
+- **Proč:** aplikace vypadala jinak než web (černá tlačítka, jiná šedá, jiné zaoblení, zelené a červené barvy kalendáře).
+- **Co:** jen vzhled, texty beze změny (kromě věty pod kalendářem: už nezmiňuje „zelenou“, odkazuje na legendu). Zlatá tlačítka s tmavě modrým textem a pill tvarem (`.btn-primary`), obrysová tlačítka pill, pole s jemnějším okrajem, neutrální škála šedé a zaoblení (8/14 px) jako na webu, nadpisy Comfortaa, viditelný fokus (2 px petrolej). Kalendář veřejný i admin v nové paletě (volno / rezervováno / čeká / příprava), změněno 13 souborů.
+- **Technicky:** `tailwind.config.ts` (tokeny `cal`, `gray`, `brand.accentHover/accentDark`, `borderRadius`), `app/globals.css`. Bez změny databáze, plateb a e-mailů.
+- **Ověřeno:** `tsc` bez chyb; prohlížeč na 390 a 1280 px s napodobeným API: `/`, `/kurzy`, `/poukazy`, `/admin`, bez vodorovného přetékání. Neověřeno vizuálně: `/clenstvi`, `/dekujeme`, platební průchod. Barvy kalendáře ke schválení Milanem na náhledu PR.
+
 ## 2026-11-29 — Admin: okno Objednávky a menu Správa (PR #88, čeká na sloučení Milanem)
 - **Proč:** objednávky byly rozházené (přihlášky v termínech, poukazy v boxu), chybělo jedno místo s kontakty a akcemi. Horní lišta admina zabírala moc místa.
 - **Co:** okno **Objednávky** (jen admin, jen čtení dat): online zaplacené kurzy a poukazy, ne členství. Filtry Aktivní / Archiv / Vše, kurzy / poukazy, hledání. Detail: kontakt, adresa, termín, přihláška, poukaz, doklad. Akce: napsat e-mail, zavolat, otevřít termín, platba ve Stripe, u poukazu PDF / poslat znovu / uplatnit, u přihlášky storno s vratkou (stejné API jako v detailu termínu). Archiv = kurz po termínu, stornovaný nebo se smazaným termínem, poukaz uplatněný, propadlý, nebo plně vrácená platba.

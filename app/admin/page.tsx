@@ -67,7 +67,7 @@ function CourseTypeField({ value, onPick }: { value: string; onPick: (type: stri
       Typ kurzu
       <select
         required
-        className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+        className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
         value={value}
         onChange={(e) => onPick(e.target.value)}
       >
@@ -186,13 +186,13 @@ function effectiveStatus(resource: ResourceId, dateISO: string, bookings: Bookin
 function cellClasses(kind: Effective["kind"]) {
   switch (kind) {
     case "confirmed":
-      return "bg-gray-300 text-gray-700";
+      return "bg-cal-taken text-brand-ink";
     case "blocked":
-      return "bg-gray-200 text-gray-500";
+      return "bg-cal-prep text-gray-500";
     case "pending":
-      return "bg-[#FAC775] text-[#412402]";
+      return "bg-cal-pending text-cal-pendingInk";
     default:
-      return "bg-green-50 text-green-700";
+      return "bg-cal-free text-brand-sea";
   }
 }
 
@@ -295,13 +295,13 @@ function LoginForm() {
           type="email"
           required
           autoFocus
-          className="w-full h-10 border border-gray-300 rounded-md px-2"
+          className="w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
           placeholder="vas@email.cz"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
         {error && <p className="text-sm text-red-600">{error}</p>}
-        <button disabled={sending} className="h-10 px-4 rounded-md bg-gray-900 text-white text-sm disabled:opacity-50">
+        <button disabled={sending} className="h-10 px-4 text-sm disabled:opacity-50 btn-primary">
           {sending ? "Odesílám…" : "Poslat přihlašovací odkaz"}
         </button>
       </form>
@@ -401,7 +401,7 @@ function QuickAddModal({
         <label className="block text-sm">
           Místo
           <select
-            className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+            className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
             value={form.resource}
             onChange={(e) => setForm((f) => ({ ...f, resource: e.target.value as ResourceId }))}
           >
@@ -418,7 +418,7 @@ function QuickAddModal({
         <label className="block text-sm">
           Kategorie
           <select
-            className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+            className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
             value={form.category}
             onChange={(e) => setForm((f) => ({ ...f, category: e.target.value as "pronajem" | "kurz" }))}
           >
@@ -439,7 +439,7 @@ function QuickAddModal({
             required
             autoFocus
             list="quickadd-member-suggestions"
-            className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+            className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
             value={form.title}
             onChange={(e) => onTitleChange(e.target.value)}
             placeholder="Jméno nebo název akce"
@@ -458,7 +458,7 @@ function QuickAddModal({
             Od
             <input
               type="time"
-              className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+              className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
               value={form.startTime}
               onChange={(e) => setForm((f) => ({ ...f, startTime: e.target.value }))}
             />
@@ -467,7 +467,7 @@ function QuickAddModal({
             Do
             <input
               type="time"
-              className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+              className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
               value={form.endTime}
               onChange={(e) => setForm((f) => ({ ...f, endTime: e.target.value }))}
             />
@@ -500,7 +500,7 @@ function QuickAddModal({
               <input
                 type="number"
                 min={1}
-                className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                 value={form.capacity}
                 onChange={(e) => setForm((f) => ({ ...f, capacity: e.target.value }))}
                 placeholder="např. 8"
@@ -511,7 +511,7 @@ function QuickAddModal({
               <input
                 type="number"
                 min={0}
-                className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                 value={centralCoursePrice(form.courseType) ?? form.price}
                     disabled={centralCoursePrice(form.courseType) !== null}
                 onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))}
@@ -525,7 +525,7 @@ function QuickAddModal({
         <label className="block text-sm">
           Kontakt (pro upozornění, nepovinné)
           <input
-            className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+            className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
             value={form.requesterContact}
             onChange={(e) => setForm((f) => ({ ...f, requesterContact: e.target.value }))}
             placeholder="e-mail nebo telefon"
@@ -544,7 +544,7 @@ function QuickAddModal({
           <button type="button" onClick={onOpenDay} className="text-xs text-gray-500 hover:text-gray-800">
             Zobrazit celý den →
           </button>
-          <button disabled={saving} className="h-10 px-4 rounded-md bg-gray-900 text-white text-sm disabled:opacity-50">
+          <button disabled={saving} className="h-10 px-4 text-sm disabled:opacity-50 btn-primary">
             {saving ? "Ukládám…" : "Zapsat rezervaci"}
           </button>
         </div>
@@ -669,7 +669,7 @@ function CourseParticipants({ bookingId }: { bookingId: string }) {
               {s.notifyEmail && <span className="text-gray-500"> · obdarovaný: {s.notifyEmail}</span>}
             </span>
             {cancelId !== s.id && (
-              <button onClick={() => openCancel(s)} className="h-7 px-2 rounded-md border border-red-300 text-red-700 text-xs shrink-0">
+              <button onClick={() => openCancel(s)} className="h-7 px-2 rounded-full border border-red-300 text-red-700 text-xs shrink-0">
                 Stornovat
               </button>
             )}
@@ -688,7 +688,7 @@ function CourseParticipants({ bookingId }: { bookingId: string }) {
                       </p>
                       <label className="block text-sm">
                         Vrátit (Kč, 0 = bez vratky, max {info.refundable})
-                        <input type="number" min={0} max={info.refundable} value={refund} onChange={(e) => setRefund(e.target.value)} className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2" />
+                        <input type="number" min={0} max={info.refundable} value={refund} onChange={(e) => setRefund(e.target.value)} className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2" />
                       </label>
                     </>
                   ) : (
@@ -699,10 +699,10 @@ function CourseParticipants({ bookingId }: { bookingId: string }) {
                     Poslat účastníkovi e-mail o stornu
                   </label>
                   <div className="flex justify-end gap-2">
-                    <button onClick={() => setCancelId(null)} className="h-9 px-3 rounded-md border border-gray-300 text-sm">
+                    <button onClick={() => setCancelId(null)} className="h-9 px-3 rounded-full border border-brand-inkSoft/50 text-sm">
                       Zpět
                     </button>
-                    <button onClick={confirmCancel} disabled={busy} className="h-9 px-3 rounded-md bg-red-600 text-white text-sm disabled:opacity-50">
+                    <button onClick={confirmCancel} disabled={busy} className="h-9 px-3 rounded-full bg-red-600 text-white text-sm disabled:opacity-50">
                       {busy ? "Ruším…" : "Potvrdit storno"}
                     </button>
                   </div>
@@ -849,14 +849,14 @@ function BookingDetailModal({
               Nejdřív je v seznamu přihlášek přijměte nebo odmítněte. E-mail o {pendingList.action === "delete" ? "zrušení" : "změně"} dostanou jen potvrzení účastníci. Čekajícím zavolejte sami.
             </p>
             <div className="flex gap-2">
-              <button type="button" onClick={() => setPendingList(null)} className="h-9 px-3 rounded-md border border-gray-300 bg-white">
+              <button type="button" onClick={() => setPendingList(null)} className="h-9 px-3 rounded-full border border-brand-inkSoft/50 bg-white">
                 Zpět
               </button>
               <button
                 type="button"
                 disabled={saving}
                 onClick={(e) => (pendingList.action === "delete" ? confirmDelete(true) : saveEdit(e as unknown as React.FormEvent, true))}
-                className="h-9 px-3 rounded-md bg-gray-900 text-white disabled:opacity-60"
+                className="h-9 px-3 disabled:opacity-60 btn-primary"
               >
                 Zavolám jim, pokračovat
               </button>
@@ -897,7 +897,7 @@ function BookingDetailModal({
               >
                 {isCourseBooking ? "Smazat kurz" : "Smazat rezervaci"}
               </button>
-              <button onClick={() => setMode("edit")} className="h-9 px-3 rounded-md bg-gray-900 text-white text-sm">
+              <button onClick={() => setMode("edit")} className="h-9 px-3 text-sm btn-primary">
                 {isCourseBooking ? "Změnit kurz" : "Změnit rezervaci"}
               </button>
             </div>
@@ -909,7 +909,7 @@ function BookingDetailModal({
             <label className="block text-sm">
               Místo
               <select
-                className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                 value={form.resource}
                 onChange={(e) => setForm((f) => ({ ...f, resource: e.target.value as ResourceId }))}
               >
@@ -923,7 +923,7 @@ function BookingDetailModal({
             <label className="block text-sm">
               Kategorie
               <select
-                className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                 value={form.category}
                 onChange={(e) => setForm((f) => ({ ...f, category: e.target.value as "pronajem" | "kurz" }))}
               >
@@ -941,7 +941,7 @@ function BookingDetailModal({
               Kdo / co
               <input
                 required
-                className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                 value={form.title}
                 onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
               />
@@ -959,7 +959,7 @@ function BookingDetailModal({
                   <input
                     type="number"
                     min={1}
-                    className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                    className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                     value={form.capacity}
                     onChange={(e) => setForm((f) => ({ ...f, capacity: e.target.value }))}
                   />
@@ -969,7 +969,7 @@ function BookingDetailModal({
                   <input
                     type="number"
                     min={0}
-                    className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                    className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                     value={centralCoursePrice(form.courseType) ?? form.price}
                     disabled={centralCoursePrice(form.courseType) !== null}
                     onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))}
@@ -982,7 +982,7 @@ function BookingDetailModal({
                 Datum
                 <input
                   type="date"
-                  className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                  className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                   value={form.date}
                   onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))}
                 />
@@ -991,7 +991,7 @@ function BookingDetailModal({
                 Od
                 <input
                   type="time"
-                  className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                  className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                   value={form.startTime}
                   onChange={(e) => setForm((f) => ({ ...f, startTime: e.target.value }))}
                 />
@@ -1000,7 +1000,7 @@ function BookingDetailModal({
                 Do
                 <input
                   type="time"
-                  className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                  className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                   value={form.endTime}
                   onChange={(e) => setForm((f) => ({ ...f, endTime: e.target.value }))}
                 />
@@ -1027,7 +1027,7 @@ function BookingDetailModal({
             <label className="block text-sm">
               Kontakt (pro upozornění, nepovinné)
               <input
-                className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                 value={form.requesterContact}
                 onChange={(e) => setForm((f) => ({ ...f, requesterContact: e.target.value }))}
                 placeholder="e-mail nebo telefon"
@@ -1048,7 +1048,7 @@ function BookingDetailModal({
               <button type="button" onClick={() => setMode("view")} className="text-xs text-gray-500 hover:text-gray-800">
                 ← Zpět
               </button>
-              <button disabled={saving} className="h-10 px-4 rounded-md bg-gray-900 text-white text-sm disabled:opacity-50">
+              <button disabled={saving} className="h-10 px-4 text-sm disabled:opacity-50 btn-primary">
                 {saving ? "Ukládám…" : "Uložit změny"}
               </button>
             </div>
@@ -1078,7 +1078,7 @@ function BookingDetailModal({
               <button
                 onClick={() => confirmDelete()}
                 disabled={saving}
-                className="h-10 px-4 rounded-md bg-red-600 text-white text-sm disabled:opacity-50"
+                className="h-10 px-4 rounded-full bg-red-600 text-white text-sm disabled:opacity-50"
               >
                 {saving ? "Mažu…" : isCourseBooking ? "Potvrdit smazání kurzu" : "Potvrdit smazání"}
               </button>
@@ -1212,14 +1212,14 @@ function MembersPanel({ onClose }: { onClose: () => void }) {
                 <button
                   disabled={busyRequest === r.id}
                   onClick={() => decideRequest(r, "approve")}
-                  className="h-8 px-3 rounded-md bg-gray-900 text-white text-xs disabled:opacity-50"
+                  className="h-8 px-3 text-xs disabled:opacity-50 btn-primary"
                 >
                   {busyRequest === r.id ? "Schvaluji…" : "Schválit a poslat platbu"}
                 </button>
                 <button
                   disabled={busyRequest === r.id}
                   onClick={() => decideRequest(r, "reject")}
-                  className="h-8 px-3 rounded-md border border-gray-300 text-xs hover:bg-white disabled:opacity-50"
+                  className="h-8 px-3 rounded-full border border-brand-inkSoft/50 text-xs hover:bg-white disabled:opacity-50"
                 >
                   Zamítnout
                 </button>
@@ -1259,7 +1259,7 @@ function MembersPanel({ onClose }: { onClose: () => void }) {
           Jméno
           <input
             required
-            className="mt-1 h-9 w-32 border border-gray-300 rounded-md px-2 text-sm block"
+            className="mt-1 h-9 w-32 border border-brand-inkSoft/50 rounded-full px-2 text-sm block"
             value={form.name}
             onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
           />
@@ -1269,7 +1269,7 @@ function MembersPanel({ onClose }: { onClose: () => void }) {
           <input
             required
             type="email"
-            className="mt-1 h-9 w-48 border border-gray-300 rounded-md px-2 text-sm block"
+            className="mt-1 h-9 w-48 border border-brand-inkSoft/50 rounded-full px-2 text-sm block"
             value={form.email}
             onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
           />
@@ -1277,7 +1277,7 @@ function MembersPanel({ onClose }: { onClose: () => void }) {
         <label className="text-xs">
           Role
           <select
-            className="mt-1 h-9 border border-gray-300 rounded-md px-2 text-sm block"
+            className="mt-1 h-9 border border-brand-inkSoft/50 rounded-full px-2 text-sm block"
             value={form.role}
             onChange={(e) => setForm((f) => ({ ...f, role: e.target.value as Role }))}
           >
@@ -1291,7 +1291,7 @@ function MembersPanel({ onClose }: { onClose: () => void }) {
             Zdarma (bez platby)
           </label>
         )}
-        <button disabled={saving} className="h-9 px-3 rounded-md bg-gray-900 text-white text-sm disabled:opacity-50">
+        <button disabled={saving} className="h-9 px-3 text-sm disabled:opacity-50 btn-primary">
           {saving ? "Přidávám…" : "Přidat"}
         </button>
       </form>
@@ -1427,7 +1427,7 @@ function RecipientsTab() {
               <button
                 onClick={() => save(r)}
                 disabled={saving === r.key || !changed}
-                className="h-8 px-3 rounded-md bg-gray-900 text-white text-xs disabled:opacity-40"
+                className="h-8 px-3 text-xs disabled:opacity-40 btn-primary"
               >
                 {saving === r.key ? "Ukládám…" : "Uložit"}
               </button>
@@ -1573,7 +1573,7 @@ function EmailsPanel({ onClose }: { onClose: () => void }) {
                       <label className="block text-xs">
                         Předmět
                         <input
-                          className="mt-1 w-full h-9 border border-gray-300 rounded-md px-2 text-sm"
+                          className="mt-1 w-full h-9 border border-brand-inkSoft/60 rounded-md px-2 text-sm"
                           value={draft.subject}
                           onChange={(e) =>
                             setDrafts((d) => ({ ...d, [t.key]: { subject: e.target.value, body: draft.body } }))
@@ -1583,7 +1583,7 @@ function EmailsPanel({ onClose }: { onClose: () => void }) {
                       <label className="block text-xs">
                         Text (HTML)
                         <textarea
-                          className="mt-1 w-full h-40 border border-gray-300 rounded-md px-2 py-1.5 text-sm font-mono"
+                          className="mt-1 w-full h-40 border border-brand-inkSoft/60 rounded-md px-2 py-1.5 text-sm font-mono"
                           value={draft.body}
                           onChange={(e) =>
                             setDrafts((d) => ({ ...d, [t.key]: { subject: draft.subject, body: e.target.value } }))
@@ -1603,7 +1603,7 @@ function EmailsPanel({ onClose }: { onClose: () => void }) {
                           type="button"
                           onClick={() => save(t)}
                           disabled={saving === t.key || !dirty}
-                          className="h-9 px-4 rounded-md bg-gray-900 text-white text-sm disabled:opacity-40"
+                          className="h-9 px-4 text-sm disabled:opacity-40 btn-primary"
                         >
                           {saving === t.key ? "Ukládám…" : "Uložit"}
                         </button>
@@ -2119,7 +2119,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setAnchor((a) => shiftAnchor(view, a, -1))}
-            className="h-8 w-8 rounded-md border border-gray-300 text-sm"
+            className="h-8 w-8 rounded-full border border-brand-inkSoft/50 text-sm"
             aria-label="Předchozí"
           >
             ‹
@@ -2127,14 +2127,14 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
           <p className="font-medium sm:min-w-[220px]">{rangeLabel(view, anchor)}</p>
           <button
             onClick={() => setAnchor((a) => shiftAnchor(view, a, 1))}
-            className="h-8 w-8 rounded-md border border-gray-300 text-sm"
+            className="h-8 w-8 rounded-full border border-brand-inkSoft/50 text-sm"
             aria-label="Následující"
           >
             ›
           </button>
           <button
             onClick={() => setAnchor(new Date())}
-            className="h-8 px-3 rounded-md border border-gray-300 text-xs text-gray-500"
+            className="h-8 px-3 rounded-full border border-brand-inkSoft/50 text-xs text-gray-500"
           >
             Dnes
           </button>
@@ -2142,7 +2142,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
 
         {view !== "day" && view !== "week" && (
           <select
-            className="h-8 border border-gray-300 rounded-md px-2 text-sm"
+            className="h-8 border border-brand-inkSoft/50 rounded-full px-2 text-sm"
             value={filterResource}
             onChange={(e) => setFilterResource(e.target.value as ResourceId | "summary")}
           >
@@ -2286,7 +2286,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                 </span>
                 <button
                   onClick={() => setDetailBooking(b)}
-                  className="h-7 px-2.5 rounded-md border border-gray-300 text-xs shrink-0"
+                  className="h-7 px-2.5 rounded-full border border-brand-inkSoft/50 text-xs shrink-0"
                 >
                   Změnit
                 </button>
@@ -2332,9 +2332,9 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                     {icoMissing(d.billing) && <p className="text-xs text-amber-700">Chybí IČO: zákazník nakupuje na firmu. Dohledej ho v ARES (Caflou).</p>}
                   </div>
                   {d.correctionNeeded && d.status === "pending" && d.refundedCzk >= d.amountCzk ? (
-                    <button onClick={() => dokladVoid(d.id)} className="h-8 px-3 rounded-md border border-gray-300 text-xs shrink-0">Uzavřít bez dokladu</button>
+                    <button onClick={() => dokladVoid(d.id)} className="h-8 px-3 rounded-full border border-brand-inkSoft/50 text-xs shrink-0">Uzavřít bez dokladu</button>
                   ) : d.correctionNeeded && d.status !== "pending" ? (
-                    <button onClick={() => dokladAction(d.id, "correction_done")} className="h-8 px-3 rounded-md border border-gray-300 text-xs shrink-0">Opravný doklad vystaven</button>
+                    <button onClick={() => dokladAction(d.id, "correction_done")} className="h-8 px-3 rounded-full border border-brand-inkSoft/50 text-xs shrink-0">Opravný doklad vystaven</button>
                   ) : (
                     <div className="flex flex-wrap items-center gap-2">
                       <a
@@ -2345,7 +2345,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                       >
                         Vystavit fakturu
                       </a>
-                      <button onClick={() => dokladAction(d.id, "issued")} className="h-8 px-3 rounded-md bg-gray-900 text-white text-xs hover:bg-black">Vystaveno</button>
+                      <button onClick={() => dokladAction(d.id, "issued")} className="h-8 px-3 text-xs hover:bg-black btn-primary">Vystaveno</button>
                     </div>
                   )}
                 </div>
@@ -2402,13 +2402,13 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                   )}
                 </div>
                 <div className="flex gap-2 flex-wrap">
-                  <a href={"/api/vouchers/pdf?id=" + v.id} target="_blank" rel="noreferrer" className="h-8 px-3 rounded-md border border-gray-300 text-xs inline-flex items-center">
+                  <a href={"/api/vouchers/pdf?id=" + v.id} target="_blank" rel="noreferrer" className="h-8 px-3 rounded-full border border-brand-inkSoft/50 text-xs inline-flex items-center">
                     Stáhnout PDF
                   </a>
-                  <button onClick={() => resendVoucher(v.id, v.buyerEmail)} className="h-8 px-3 rounded-md border border-gray-300 text-xs">
+                  <button onClick={() => resendVoucher(v.id, v.buyerEmail)} className="h-8 px-3 rounded-full border border-brand-inkSoft/50 text-xs">
                     Poslat znovu
                   </button>
-                  <button onClick={() => setVoucherStatus(v.id, v.status === "active" ? "redeemed" : "active")} className="h-8 px-3 rounded-md border border-gray-300 text-xs">
+                  <button onClick={() => setVoucherStatus(v.id, v.status === "active" ? "redeemed" : "active")} className="h-8 px-3 rounded-full border border-brand-inkSoft/50 text-xs">
                     {v.status === "active" ? "Označit jako uplatněný" : "Vrátit mezi aktivní"}
                   </button>
                 </div>
@@ -2435,7 +2435,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                 confirmedByResourceToday[r].length > 0 ? (
                   <div key={r} className="flex items-center gap-3">
                     <div className="w-24 shrink-0 text-sm font-medium">{RESOURCE_LABELS[r]}</div>
-                    <div className="relative flex-1 h-7 bg-green-50 rounded-md">
+                    <div className="relative flex-1 h-7 bg-cal-free rounded-md">
                       {confirmedByResourceToday[r].map((b) => (
                         <button
                           key={b.id}
@@ -2454,12 +2454,12 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
               {PHYSICAL_RESOURCES.map((r) => (
                 <div key={r} className="flex items-center gap-3">
                   <div className="w-24 shrink-0 text-sm">{RESOURCE_LABELS[r]}</div>
-                  <div className="relative flex-1 h-7 bg-green-50 rounded-md">
+                  <div className="relative flex-1 h-7 bg-cal-free rounded-md">
                     {confirmedByResourceToday[r].map((b) => (
                       <button
                         key={b.id}
                         onClick={() => setDetailBooking(b)}
-                        className="absolute top-0 bottom-0 bg-gray-300 rounded-md text-[11px] text-gray-700 flex items-center px-1.5 overflow-hidden whitespace-nowrap hover:opacity-80"
+                        className="absolute top-0 bottom-0 bg-cal-taken rounded-md text-[11px] text-brand-ink flex items-center px-1.5 overflow-hidden whitespace-nowrap hover:opacity-80"
                         style={{ left: `${pct(b.startTime)}%`, width: `${pct(b.endTime) - pct(b.startTime)}%` }}
                         title={`${b.title} ${b.startTime}–${b.endTime} — klik pro detail`}
                       >
@@ -2477,7 +2477,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
             <label className="block text-sm">
               Kategorie
               <select
-                className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                 value={form.category}
                 onChange={(e) => setForm((f) => ({ ...f, category: e.target.value as "pronajem" | "kurz" }))}
               >
@@ -2495,7 +2495,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
               <label className="text-sm">
                 Místo
                 <select
-                  className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                  className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                   value={form.resource}
                   onChange={(e) => setForm((f) => ({ ...f, resource: e.target.value as ResourceId }))}
                 >
@@ -2511,7 +2511,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                 <input
                   required
                   list="dayform-member-suggestions"
-                  className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                  className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                   value={form.title}
                   onChange={(e) => onTitleChange(e.target.value)}
                   placeholder="Jméno nebo název akce"
@@ -2526,7 +2526,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                 Od
                 <input
                   type="time"
-                  className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                  className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                   value={form.startTime}
                   onChange={(e) => setForm((f) => ({ ...f, startTime: e.target.value }))}
                 />
@@ -2535,7 +2535,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                 Do
                 <input
                   type="time"
-                  className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                  className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                   value={form.endTime}
                   onChange={(e) => setForm((f) => ({ ...f, endTime: e.target.value }))}
                 />
@@ -2568,7 +2568,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                   <input
                     type="number"
                     min={1}
-                    className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                    className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                     value={form.capacity}
                     onChange={(e) => setForm((f) => ({ ...f, capacity: e.target.value }))}
                     placeholder="např. 8"
@@ -2579,7 +2579,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                   <input
                     type="number"
                     min={0}
-                    className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                    className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                     value={centralCoursePrice(form.courseType) ?? form.price}
                     disabled={centralCoursePrice(form.courseType) !== null}
                     onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))}
@@ -2592,14 +2592,14 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
             <label className="block text-sm">
               Kontakt (pro upozornění, nepovinné)
               <input
-                className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                 value={form.requesterContact}
                 onChange={(e) => setForm((f) => ({ ...f, requesterContact: e.target.value }))}
                 placeholder="e-mail nebo telefon"
               />
             </label>
 
-            <button className="h-10 px-4 rounded-md bg-gray-900 text-white text-sm">Zapsat rezervaci</button>
+            <button className="h-10 px-4 text-sm btn-primary">Zapsat rezervaci</button>
           </form>
         </>
       )}
@@ -2676,7 +2676,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                           }}
                           title={hoverTitle}
                           className={`w-full h-10 rounded-md text-[10px] px-1 flex items-center justify-center text-center overflow-hidden ${
-                            prepLocked ? "bg-gray-200 text-gray-500" : cellClasses(eff.kind)
+                            prepLocked ? "bg-cal-prep text-gray-500" : cellClasses(eff.kind)
                           }`}
                         >
                           <span className="truncate">{cellText}</span>
@@ -2785,13 +2785,13 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
 
       <div className="flex items-center gap-4 text-xs text-gray-500">
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-green-100 inline-block" /> volno
+          <span className="w-2.5 h-2.5 rounded-sm bg-cal-free inline-block" /> volno
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-gray-300 inline-block" /> rezervováno
+          <span className="w-2.5 h-2.5 rounded-sm bg-cal-taken inline-block" /> rezervováno
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-[#FAC775] inline-block" /> čeká na schválení
+          <span className="w-2.5 h-2.5 rounded-sm bg-cal-pending inline-block" /> čeká na schválení
         </span>
         <span className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-sm bg-gray-200 inline-block" /> blokováno jiným místem
@@ -2858,7 +2858,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
       {showReferral && <ReferralStatsPanel onClose={() => setShowReferral(false)} />}
 
     {toastMsg && (
-        <div role="status" className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-sm rounded-md px-4 py-2 shadow-lg">
+        <div role="status" className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 text-sm px-4 py-2 shadow-lg btn-primary">
           {toastMsg}
         </div>
       )}

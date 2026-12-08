@@ -19,7 +19,7 @@ export function HeardAboutField({
     <label className="block text-sm">
       Odkud o nás víte? (nepovinné)
       <select
-        className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+        className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >
@@ -32,7 +32,7 @@ export function HeardAboutField({
       </select>
       {value === "jine" && (
         <input
-          className="mt-2 w-full h-10 border border-gray-300 rounded-md px-2"
+          className="mt-2 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
           placeholder="Upřesněte prosím"
           value={otherValue}
           onChange={(e) => onOtherChange(e.target.value)}

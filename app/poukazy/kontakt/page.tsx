@@ -56,7 +56,7 @@ export default function KontaktObdarovanehoPage() {
     setBusy(false);
   }
 
-  const input = "mt-1 w-full h-10 border border-gray-300 rounded-md px-2";
+  const input = "mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2";
 
   return (
     <main className="max-w-xl mx-auto space-y-4">
@@ -69,7 +69,7 @@ export default function KontaktObdarovanehoPage() {
         ) : done ? (
           <>
             <p className="text-sm text-gray-700">Děkujeme, kontakt je uložený. Když bude potřeba termín změnit nebo někoho zastihnout, ozveme se na tento kontakt.</p>
-            <a href="https://ateliernapobrezi.cz" className="block text-center bg-black text-white rounded-md py-3 font-semibold hover:bg-gray-800">
+            <a href="https://ateliernapobrezi.cz" className="block text-center py-3 font-semibold btn-primary">
               Zpátky na web
             </a>
           </>
@@ -86,7 +86,7 @@ export default function KontaktObdarovanehoPage() {
             <label className="block text-sm">E-mail<input type="email" className={input} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
             <label className="block text-sm">Telefon<input type="tel" className={input} value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
             {error && <p className="text-sm text-red-700">{error}</p>}
-            <button disabled={busy} className="h-10 px-5 rounded-md bg-gray-900 text-white text-sm disabled:opacity-60">
+            <button disabled={busy} className="h-10 px-5 text-sm disabled:opacity-60 btn-primary">
               {busy ? "Ukládám…" : "Uložit kontakt"}
             </button>
           </form>

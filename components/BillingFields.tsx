@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BillingInput, icoValid, normalizeIco } from "@/lib/billingInput";
 
-const input = "mt-1 w-full h-10 border border-gray-300 rounded-md px-2";
+const input = "mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2";
 
 // Fakturační údaje v krocích objednávky (kurzy, poukazy). Firma: vyplní se IČO, zbytek dohledá ARES (jde upravit).
 // Soukromá osoba nevyplňuje nic (daňový doklad se jí nevystavuje, stačí potvrzení ze Stripe).

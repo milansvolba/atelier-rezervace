@@ -94,7 +94,7 @@ export default function DekujemePage() {
           <div className="pt-1">
             <p className="text-sm font-medium mb-2">Přidat událost do kalendáře</p>
             <div className="flex gap-2 flex-wrap">
-              <a href={googleCalendarUrl(course)} target="_blank" rel="noopener noreferrer" className={btn + " bg-gray-900 text-white"}>
+              <a href={googleCalendarUrl(course)} target="_blank" rel="noopener noreferrer" className={btn + " btn-primary"}>
                 Google Kalendář
               </a>
               <a href={icsDataUrl(course)} download="kurz-ateliernapobrezi.ics" className={btn + " border border-gray-300"}>
