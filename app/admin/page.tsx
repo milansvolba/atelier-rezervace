@@ -1934,6 +1934,12 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
   }, [bookings, date]);
 
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [savedInfo, setSavedInfo] = useState<string | null>(null);
+  useEffect(() => {
+    if (!savedInfo) return;
+    const t = setTimeout(() => setSavedInfo(null), 8000);
+    return () => clearTimeout(t);
+  }, [savedInfo]);
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     function onToast(e: Event) {
@@ -1975,6 +1981,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
       setForm((f) => ({ ...f, title: "", requesterContact: "" }));
       setMatchedMemberId(null);
       toast("Termín uložen: " + form.title + " (" + date + ")");
+      setSavedInfo("Uloženo: " + form.title + " (" + date + ", " + form.startTime + "–" + form.endTime + ")");
       load();
     } else {
       const data = await res.json();
@@ -2599,7 +2606,14 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
               />
             </label>
 
-            <button className="h-10 px-4 text-sm btn-primary">Zapsat rezervaci</button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button className="h-10 px-4 text-sm btn-primary">Zapsat rezervaci</button>
+              {savedInfo && (
+                <p role="status" className="text-sm text-green-700">
+                  ✓ {savedInfo}
+                </p>
+              )}
+            </div>
           </form>
         </>
       )}
@@ -2858,7 +2872,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
       {showReferral && <ReferralStatsPanel onClose={() => setShowReferral(false)} />}
 
     {toastMsg && (
-        <div role="status" className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 text-sm px-4 py-2 shadow-lg btn-primary">
+        <div role="status" className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] text-sm px-4 py-2 shadow-lg btn-primary">
           {toastMsg}
         </div>
       )}

@@ -6,6 +6,11 @@ Historie do 13. 8. 2026 je zpětně sepsaná souhrnně (podle dokončených úko
 
 ---
 
+## 2026-12-08 — Admin: viditelné potvrzení po zapsání rezervace (PR čeká na sloučení Milanem)
+- **Proč:** Milan po zapsání rezervace neviděl žádné potvrzení. Dosavadní hláška „Termín uložen“ byla jen malá a na 4 s dole uprostřed obrazovky, daleko od tlačítka a při neodmítnutých cookies pod cookie lištou.
+- **Co:** vedle tlačítka „Zapsat rezervaci“ se na 8 s ukáže zelené „✓ Uloženo: název (datum, čas)“; dolní hláška je výš a nad cookie lištou. Ukládání ani databáze beze změny.
+- **Ověřeno:** v prohlížeči s napodobeným API (denní pohled, zápis rezervace): potvrzení se ukáže i hláška dole. Skutečné uložení na živých datech neověřeno.
+
 ## 2026-12-08 — Rezervační aplikace v designu webu, část 2: admin, členství, poděkování (PR čeká na sloučení Milanem)
 - **Co:** jen vzhled. Žlutá/oranžová (amber) v adminu a na zákaznických stránkách nahrazena paletou webu (jemný zlatý podklad, tmavě zlatý text, zlatý odznak s tmavě modrým textem). Modrá a fialová (přihlášky, štítek kurz/poukaz v Objednávkách) nahrazena petrolejovou a zlatou. Červená (chyby, storno) a zelená (úspěch) zůstaly, mají funkční význam. Tlačítko „Otevřít a schválit“ a tlačítka na stránce poděkování mají kulatý tvar jako ostatní.
 - **Ověřeno:** `tsc` bez chyb; prohlížeč s napodobeným API: `/admin` (kalendář, žádosti), okna Objednávky, E-maily, Slevové kódy, Účty, `/clenstvi`, `/dekujeme`; bez vodorovného přetékání. Okna z menu Správa jen na šířce 1280 px; mobil jen hlavní strana adminu, členství a poděkování.
