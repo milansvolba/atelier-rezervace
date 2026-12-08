@@ -636,7 +636,7 @@ export default function KurzyPage() {
             type="button"
             onClick={() => setTopicFilter(null)}
             aria-pressed={!topicFilter}
-            className={"h-9 px-4 rounded-full border text-sm " + (!topicFilter ? "bg-gray-900 text-white border-gray-900" : "border-gray-300")}
+            className={"h-9 px-4 rounded-full border text-sm " + (!topicFilter ? "border-gray-900 btn-primary" : "border-gray-300")}
           >
             Všechny kurzy
           </button>
@@ -646,7 +646,7 @@ export default function KurzyPage() {
               type="button"
               onClick={() => setTopicFilter(tp.title)}
               aria-pressed={topicFilter === tp.title}
-              className={"h-9 px-4 rounded-full border text-sm " + (topicFilter === tp.title ? "bg-gray-900 text-white border-gray-900" : "border-gray-300")}
+              className={"h-9 px-4 rounded-full border text-sm " + (topicFilter === tp.title ? "border-gray-900 btn-primary" : "border-gray-300")}
             >
               {tp.title}
             </button>
@@ -724,7 +724,7 @@ export default function KurzyPage() {
                     aria-label="Méně míst"
                     disabled={signupPeople <= 1}
                     onClick={() => setSignupPeople(Math.max(1, signupPeople - 1))}
-                    className="h-10 w-10 rounded-md border border-gray-300 text-lg disabled:opacity-40"
+                    className="h-10 w-10 rounded-full border border-brand-inkSoft/50 text-lg disabled:opacity-40"
                   >
                     −
                   </button>
@@ -734,7 +734,7 @@ export default function KurzyPage() {
                     aria-label="Více míst"
                     disabled={signupPeople >= maxSeats}
                     onClick={() => setSignupPeople(Math.min(maxSeats, signupPeople + 1))}
-                    className="h-10 w-10 rounded-md border border-gray-300 text-lg disabled:opacity-40"
+                    className="h-10 w-10 rounded-full border border-brand-inkSoft/50 text-lg disabled:opacity-40"
                   >
                     +
                   </button>
@@ -758,9 +758,9 @@ export default function KurzyPage() {
                     <div className="text-sm rounded-md border border-gray-200 p-3 space-y-2">
                       <p>Odlitky do betonu (+{selectedCourse.castingPrice} Kč za kus). Kolik jich chcete?</p>
                       <div className="flex items-center gap-3">
-                        <button type="button" aria-label="Méně odlitků" disabled={castings <= 0} onClick={() => setCastings(Math.max(0, castings - 1))} className="h-9 w-9 rounded-md border border-gray-300 text-lg disabled:opacity-40">−</button>
+                        <button type="button" aria-label="Méně odlitků" disabled={castings <= 0} onClick={() => setCastings(Math.max(0, castings - 1))} className="h-9 w-9 rounded-full border border-brand-inkSoft/50 text-lg disabled:opacity-40">−</button>
                         <span className="text-lg font-semibold w-8 text-center">{Math.min(castings, signupPeople)}</span>
-                        <button type="button" aria-label="Více odlitků" disabled={castings >= signupPeople} onClick={() => setCastings(Math.min(signupPeople, castings + 1))} className="h-9 w-9 rounded-md border border-gray-300 text-lg disabled:opacity-40">+</button>
+                        <button type="button" aria-label="Více odlitků" disabled={castings >= signupPeople} onClick={() => setCastings(Math.min(signupPeople, castings + 1))} className="h-9 w-9 rounded-full border border-brand-inkSoft/50 text-lg disabled:opacity-40">+</button>
                         <button type="button" onClick={() => setCastings(signupPeople)} className="text-xs underline">pro každého</button>
                       </div>
                       <p className="text-xs text-gray-500">Vaše dílo vám odléváme do speciálního betonu. Termín předání domluvíme na kurzu.</p>
@@ -789,7 +789,7 @@ export default function KurzyPage() {
                         <label className="block text-sm">
                           Slevový kód
                           <input
-                            className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2 uppercase"
+                            className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2 uppercase"
                             placeholder="SLEVA-XXXX-XXXX"
                             autoComplete="off"
                             maxLength={40}
@@ -802,7 +802,7 @@ export default function KurzyPage() {
                           type="button"
                           disabled={payBusy || !promoInput.trim()}
                           onClick={checkPromo}
-                          className="h-9 px-4 rounded-md border border-gray-300 text-sm disabled:opacity-50"
+                          className="h-9 px-4 rounded-full border border-brand-inkSoft/50 text-sm disabled:opacity-50"
                         >
                           Použít kód
                         </button>
@@ -821,7 +821,7 @@ export default function KurzyPage() {
                         <label className="block text-sm">
                           {t("kurzy.voucher.label")}
                           <input
-                            className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2 uppercase"
+                            className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2 uppercase"
                             placeholder="ATL-XXXX-XXXX"
                             value={voucherCode}
                             onChange={(e) => setVoucherCode(e.target.value)}
@@ -832,7 +832,7 @@ export default function KurzyPage() {
                           type="button"
                           disabled={payBusy || !voucherCode.trim()}
                           onClick={checkVoucher}
-                          className="h-9 px-4 rounded-md border border-gray-300 text-sm disabled:opacity-50"
+                          className="h-9 px-4 rounded-full border border-brand-inkSoft/50 text-sm disabled:opacity-50"
                         >
                           {t("kurzy.voucher.use")}
                         </button>
@@ -869,7 +869,7 @@ export default function KurzyPage() {
                       setSignupFor(null);
                       if (!voucherMode) resetVoucher();
                     }}
-                    className="h-10 px-4 rounded-md border border-gray-300 text-sm"
+                    className="h-10 px-4 rounded-full border border-brand-inkSoft/50 text-sm"
                   >
                     {t("kurzy.nav.change")}
                   </button>
@@ -877,7 +877,7 @@ export default function KurzyPage() {
                   <button
                     type="button"
                     onClick={() => setStep(3)}
-                    className="h-10 px-4 rounded-md bg-gray-900 text-white text-sm"
+                    className="h-10 px-4 text-sm btn-primary"
                   >
                     {t("kurzy.nav.next")}
                   </button>
@@ -909,7 +909,7 @@ export default function KurzyPage() {
                     <input
                       required
                       autoComplete="name"
-                      className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                      className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                       value={signupName}
                       onChange={(e) => setSignupName(e.target.value)}
                     />
@@ -920,7 +920,7 @@ export default function KurzyPage() {
                       required
                       type="email"
                       autoComplete="email"
-                      className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                      className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                       value={signupContact}
                       onChange={(e) => setSignupContact(e.target.value)}
                     />
@@ -931,7 +931,7 @@ export default function KurzyPage() {
                       type="tel"
                       required={!!voucherInfo}
                       autoComplete="tel"
-                      className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                      className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                       value={signupPhone}
                       onChange={(e) => setSignupPhone(e.target.value)}
                     />
@@ -940,7 +940,7 @@ export default function KurzyPage() {
                 <label className="block text-sm">
                   {t("kurzy.field.note")}
                   <input
-                    className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                    className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                     value={signupNote}
                     onChange={(e) => setSignupNote(e.target.value)}
                   />
@@ -956,11 +956,11 @@ export default function KurzyPage() {
                   <button
                     type="button"
                     onClick={() => (voucherMode ? setSignupFor(null) : setStep(2))}
-                    className="h-10 px-4 rounded-md border border-gray-300 text-sm"
+                    className="h-10 px-4 rounded-full border border-brand-inkSoft/50 text-sm"
                   >
                     {voucherMode ? t("kurzy.nav.change") : t("kurzy.nav.back")}
                   </button>
-                  <button disabled={payBusy} className="h-10 px-4 rounded-md bg-gray-900 text-white text-sm disabled:opacity-60">
+                  <button disabled={payBusy} className="h-10 px-4 text-sm disabled:opacity-60 btn-primary">
                     {voucherInfo ? (payBusy ? t("kurzy.voucher.busy") : t("kurzy.voucher.button")) : t("kurzy.nav.next")}
                   </button>
                 </div>
@@ -1039,7 +1039,7 @@ export default function KurzyPage() {
                   <button
                     type="button"
                     onClick={() => setStep(3)}
-                    className="h-10 px-4 rounded-md border border-gray-300 text-sm"
+                    className="h-10 px-4 rounded-full border border-brand-inkSoft/50 text-sm"
                   >
                     {t("kurzy.nav.back")}
                   </button>
@@ -1047,7 +1047,7 @@ export default function KurzyPage() {
                     type="button"
                     onClick={voucherInfo ? redeemVoucher : submitOrder}
                     disabled={payBusy}
-                    className="h-10 px-5 rounded-md bg-gray-900 text-white text-sm disabled:opacity-60"
+                    className="h-10 px-5 text-sm disabled:opacity-60 btn-primary"
                   >
                     {voucherInfo ? (payBusy ? t("kurzy.voucher.busy") : t("kurzy.voucher.button")) : payBusy ? (billing.isCompany && selectedCourse.price ? "Odesílám…" : t(selectedCourse.price ? "kurzy.pay.busy" : "kurzy.signup.busy")) : quote && billing.isCompany ? "Odeslat poptávku" : quote ? t("kurzy.pay.button", { total: num(quote.grand) }) : "Odeslat přihlášku"}
                   </button>
@@ -1100,7 +1100,7 @@ export default function KurzyPage() {
                     type="button"
                     onClick={() => pickCourse(c)}
                     disabled={c.spotsLeft === 0}
-                    className="h-9 px-4 rounded-md bg-gray-900 text-white text-sm disabled:opacity-40 shrink-0"
+                    className="h-9 px-4 text-sm disabled:opacity-40 shrink-0 btn-primary"
                   >
                     {t("kurzy.pick")}
                   </button>
@@ -1161,7 +1161,7 @@ export default function KurzyPage() {
                           disabled={past}
                           onClick={() => startCustomFor(d)}
                           className={`aspect-square rounded-sm flex items-center justify-center text-[10px] ${
-                            selected ? "bg-gray-900 text-white" : "bg-gray-100"
+                            selected ? "btn-primary" : "bg-gray-100"
                           } ${past ? "opacity-40 cursor-default" : "hover:ring-2 hover:ring-gray-300"}`}
                         >
                           {d.getDate()}
@@ -1183,7 +1183,7 @@ export default function KurzyPage() {
                 Jméno / kontaktní osoba
                 <input
                   required
-                  className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                  className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                   value={customName}
                   onChange={(e) => setCustomName(e.target.value)}
                 />
@@ -1192,7 +1192,7 @@ export default function KurzyPage() {
                 Kontakt (e-mail nebo telefon)
                 <input
                   required
-                  className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                  className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                   value={customContact}
                   onChange={(e) => setCustomContact(e.target.value)}
                 />
@@ -1200,7 +1200,7 @@ export default function KurzyPage() {
               <label className="text-sm">
                 Přibližný počet osob
                 <input
-                  className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                  className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                   value={customPeople}
                   onChange={(e) => setCustomPeople(e.target.value)}
                 />
@@ -1209,7 +1209,7 @@ export default function KurzyPage() {
             <label className="block text-sm">
               Poznámka (např. preferovaný čas, téma kurzu)
               <input
-                className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                 value={customNote}
                 onChange={(e) => setCustomNote(e.target.value)}
               />
@@ -1220,7 +1220,7 @@ export default function KurzyPage() {
               otherValue={heardAboutOther}
               onOtherChange={setHeardAboutOther}
             />
-            <button className="h-10 px-4 rounded-md bg-gray-900 text-white text-sm">Odeslat poptávku</button>
+            <button className="h-10 px-4 text-sm btn-primary">Odeslat poptávku</button>
           </form>
         )}
         {customSent === "ok" && <p className="text-sm text-green-700 mt-3">Poptávka odeslána, ozveme se s potvrzením nebo návrhem termínu.</p>}

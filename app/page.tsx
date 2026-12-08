@@ -23,17 +23,17 @@ import {
 } from "@/lib/calendar";
 
 type ViewMode = "week" | "month" | "quarter" | "year";
-// Veřejný kalendář: volno (zelená), rezervováno (šedá), čeká na schválení (žlutá); důvody (úklid, akce) vidí jen členové a admin.
+// Veřejný kalendář: volno (světlý petrolej), rezervováno (tmavší petrolej), čeká na schválení (zlatá); důvody (úklid, akce) vidí jen členové a admin.
 // Příprava a úklid před akcí je světlejší šedá s pruhy (nejde rezervovat celý ateliér).
 const HALF_STYLE: Record<HalfDayState, { className: string; style?: React.CSSProperties; label: string }> = {
-  free: { className: "bg-green-100", label: "volno" },
-  taken: { className: "bg-gray-300", label: "rezervováno" },
+  free: { className: "bg-cal-free", label: "volno" },
+  taken: { className: "bg-cal-taken", label: "rezervováno" },
   prep: {
-    className: "bg-gray-200",
+    className: "bg-cal-prep",
     style: { backgroundImage: "repeating-linear-gradient(45deg, rgba(255,255,255,.7) 0 3px, transparent 3px 6px)" },
     label: "příprava a úklid před akcí",
   },
-  pending: { className: "bg-[#FAC775]", label: "čeká na schválení" },
+  pending: { className: "bg-cal-pending", label: "čeká na schválení" },
 };
 
 // Popisek zobrazeného rozsahu — jde listovat vzad/vpřed přes anchor, takže
@@ -273,7 +273,7 @@ export default function PublicPage() {
         <div className="flex items-center gap-2 mb-1">
           <button
             onClick={() => setAnchor((a) => shiftAnchor(view, a, -1))}
-            className="h-7 w-7 rounded-md border border-gray-300 text-sm"
+            className="h-7 w-7 rounded-full border border-brand-inkSoft/50 text-sm"
             aria-label="Předchozí"
           >
             ‹
@@ -281,20 +281,20 @@ export default function PublicPage() {
           <p className="text-sm font-medium text-gray-700">{publicRangeLabel(view, anchor)}</p>
           <button
             onClick={() => setAnchor((a) => shiftAnchor(view, a, 1))}
-            className="h-7 w-7 rounded-md border border-gray-300 text-sm"
+            className="h-7 w-7 rounded-full border border-brand-inkSoft/50 text-sm"
             aria-label="Následující"
           >
             ›
           </button>
           <button
             onClick={() => setAnchor(new Date())}
-            className="h-7 px-2.5 rounded-md border border-gray-300 text-xs text-gray-500"
+            className="h-7 px-2.5 rounded-full border border-brand-inkSoft/50 text-xs text-gray-500"
           >
             Dnes
           </button>
         </div>
         <p className="text-sm text-gray-500 mb-4">
-          Každý den je rozdělený na dopoledne (levá půlka) a odpoledne (pravá půlka). Zelená je volno pro celý ateliér.
+          Každý den je rozdělený na dopoledne (levá půlka) a odpoledne (pravá půlka). Barvy dnů vysvětluje legenda pod kalendářem: nejsvětlejší je volno pro celý ateliér.
         </p>
 
         {view === "week" && (
@@ -353,7 +353,7 @@ export default function PublicPage() {
         </div>
         <button
           onClick={() => setShowForm((s) => !s)}
-          className="h-10 px-4 rounded-md border border-gray-300 text-sm hover:bg-gray-50"
+          className="h-10 px-4 rounded-full border border-brand-inkSoft/50 text-sm hover:bg-gray-50"
         >
           Požádat o rezervaci
         </button>
@@ -372,7 +372,7 @@ export default function PublicPage() {
           <label className="block text-sm">
             Co chcete rezervovat
             <select
-              className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+              className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
               value={resource}
               onChange={(e) => setResource(e.target.value as ResourceId)}
             >
@@ -389,7 +389,7 @@ export default function PublicPage() {
             <input
               required
               type="date"
-              className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2 cursor-pointer"
+              className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2 cursor-pointer"
               value={date}
               onChange={(e) => setDate(e.target.value)}
               onClick={(e) => {
@@ -443,7 +443,7 @@ export default function PublicPage() {
                 <input
                   required
                   type="time"
-                  className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                  className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                   value={startTime}
                   onChange={(e) => setStartTime(e.target.value)}
                 />
@@ -453,7 +453,7 @@ export default function PublicPage() {
                 <input
                   required
                   type="time"
-                  className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+                  className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
                   value={endTime}
                   onChange={(e) => setEndTime(e.target.value)}
                 />
@@ -474,7 +474,7 @@ export default function PublicPage() {
             Jméno
             <input
               required
-              className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+              className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Jana Nováková"
@@ -485,7 +485,7 @@ export default function PublicPage() {
             Kontakt (e-mail nebo telefon)
             <input
               required
-              className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2"
+              className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2"
               value={contact}
               onChange={(e) => setContact(e.target.value)}
               placeholder="jana@example.com"
@@ -495,7 +495,7 @@ export default function PublicPage() {
           <label className="block text-sm">
             Poznámka (nepovinné)
             <textarea
-              className="mt-1 w-full border border-gray-300 rounded-md px-2 py-2"
+              className="mt-1 w-full border border-brand-inkSoft/60 rounded-md px-2 py-2"
               rows={3}
               value={note}
               onChange={(e) => setNote(e.target.value)}
@@ -519,7 +519,7 @@ export default function PublicPage() {
           <button
             type="submit"
             disabled={!!conflictingBooking || !!prepConflict}
-            className="h-10 px-4 rounded-md bg-gray-900 text-white text-sm disabled:opacity-40"
+            className="h-10 px-4 text-sm disabled:opacity-40 btn-primary"
           >
             Odeslat žádost
           </button>

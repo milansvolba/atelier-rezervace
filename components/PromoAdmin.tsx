@@ -105,7 +105,7 @@ export default function PromoAdmin({ onClose }: { onClose: () => void }) {
   const shown = inBatch.filter((r) => (isFree(r) && show.free) || (r.status === "used" && show.used) || (r.status === "void" && show.void));
   const printable = inBatch.filter(isFree);
 
-  const input = "mt-1 w-full h-9 border border-gray-300 rounded-md px-2 text-sm";
+  const input = "mt-1 w-full h-9 border border-brand-inkSoft/60 rounded-md px-2 text-sm";
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="bg-white rounded-xl p-5 w-full max-w-3xl space-y-4 max-h-[88vh] overflow-y-auto">
@@ -165,7 +165,7 @@ export default function PromoAdmin({ onClose }: { onClose: () => void }) {
             <input className={input} maxLength={60} placeholder="např. Pro účastníky Vánočního coworkshopu" value={printText} onChange={(e) => setPrintText(e.target.value)} />
           </label>
           <div className="col-span-2 md:col-span-3 flex items-center gap-3">
-            <button disabled={busy} className="h-9 px-4 rounded-md bg-gray-900 text-white text-sm disabled:opacity-60">{busy ? "Vytvářím…" : "Vytvořit kódy"}</button>
+            <button disabled={busy} className="h-9 px-4 text-sm disabled:opacity-60 btn-primary">{busy ? "Vytvářím…" : "Vytvořit kódy"}</button>
             {error && <span className="text-sm text-red-700">{error}</span>}
           </div>
         </form>
@@ -176,7 +176,7 @@ export default function PromoAdmin({ onClose }: { onClose: () => void }) {
         {created && (
           <div className="rounded-md bg-green-50 border border-green-200 p-3 text-sm flex items-center justify-between gap-3 flex-wrap">
             <span>Vytvořeno {created.n} kódů.</span>
-            <a className="h-8 px-3 rounded-md bg-gray-900 text-white inline-flex items-center" target="_blank" rel="noreferrer"
+            <a className="h-8 px-3 inline-flex items-center btn-primary" target="_blank" rel="noreferrer"
               href={"/api/admin/promo/pdf?ids=" + created.ids.slice(0, 200).join(",")}>
               Vytisknout kupóny (PDF)
             </a>
@@ -185,14 +185,14 @@ export default function PromoAdmin({ onClose }: { onClose: () => void }) {
         <div className="flex items-center gap-2 flex-wrap text-sm">
           {([["free", "Volné", n.free], ["used", "Použité", n.used], ["void", "Zrušené", n.void]] as const).map(([k, t, c]) => (
             <button key={k} type="button" onClick={() => setShow({ ...show, [k]: !show[k] })} aria-pressed={show[k]}
-              className={"h-8 px-3 rounded-full border " + (show[k] ? "bg-gray-900 text-white border-gray-900" : "bg-white text-gray-600 border-gray-300")}>
+              className={"h-8 px-3 rounded-full border " + (show[k] ? "border-gray-900 btn-primary" : "bg-white text-gray-600 border-gray-300")}>
               {t} ({c})
             </button>
           ))}
         </div>
         <div className="flex items-center gap-3 flex-wrap text-sm">
           <label className="flex items-center gap-2">Dávka:
-            <select className="h-8 border border-gray-300 rounded-md px-2" value={filter} onChange={(e) => setFilter(e.target.value)}>
+            <select className="h-8 border border-brand-inkSoft/50 rounded-full px-2" value={filter} onChange={(e) => setFilter(e.target.value)}>
               <option value="">Všechny</option>
               {labels.map((l) => <option key={l} value={l}>{l}</option>)}
             </select>
@@ -200,7 +200,7 @@ export default function PromoAdmin({ onClose }: { onClose: () => void }) {
           <span className="text-gray-500">Zobrazeno {shown.length} z {inBatch.length}</span>
           {printable.length > 0 && (
             <a
-              className="h-8 px-3 rounded-md border border-gray-300 inline-flex items-center"
+              className="h-8 px-3 rounded-full border border-brand-inkSoft/50 inline-flex items-center"
               target="_blank"
               rel="noreferrer"
               href={filter ? "/api/admin/promo/pdf?label=" + encodeURIComponent(filter) : "/api/admin/promo/pdf?ids=" + printable.slice(0, 200).map((r) => r.id).join(",")}

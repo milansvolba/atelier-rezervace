@@ -28,7 +28,7 @@ export default async function MembershipPage(props: { searchParams: Promise<{ to
             </ul>
             <a
               href="/admin"
-              className="block text-center bg-black text-white rounded-md py-3 font-semibold hover:bg-gray-800"
+              className="block text-center py-3 font-semibold btn-primary"
             >
               Přejít do rezervací
             </a>
@@ -56,7 +56,7 @@ export default async function MembershipPage(props: { searchParams: Promise<{ to
                 </ul>
                 <a
                   href={payHref}
-                  className="block text-center bg-black text-white rounded-md py-3 font-semibold hover:bg-gray-800"
+                  className="block text-center py-3 font-semibold btn-primary"
                 >
                   Pokračovat k platbě
                 </a>

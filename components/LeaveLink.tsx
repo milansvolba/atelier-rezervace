@@ -52,14 +52,14 @@ export default function LeaveLink({
         </p>
         <p className="mt-1 text-sm text-gray-600">Místo zatím není zarezervované.</p>
         <div className="mt-5 flex justify-end gap-3">
-          <a href={href} className="h-10 px-4 inline-flex items-center rounded-md border border-gray-300 text-sm text-gray-700 hover:border-gray-500">
+          <a href={href} className="h-10 px-4 inline-flex items-center rounded-full border border-brand-inkSoft/50 text-sm text-gray-700 hover:border-gray-500">
             Odejít
           </a>
           <button
             type="button"
             autoFocus
             onClick={() => dialogRef.current?.close()}
-            className="h-10 px-4 rounded-md bg-gray-900 text-white text-sm"
+            className="h-10 px-4 text-sm btn-primary"
           >
             Dokončit rezervaci
           </button>

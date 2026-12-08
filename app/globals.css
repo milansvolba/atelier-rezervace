@@ -15,6 +15,37 @@ body {
 a {
   color: #2f4a4a;
 }
+/* Akcentní zlatá má na bílé nízký kontrast: hover odkazů je tmavá varianta (DESIGN.md, sekce 2). */
 a:hover {
-  color: #d3a53c;
+  color: #6c5319;
+}
+
+/* Nadpisy Comfortaa, váha 500 (DESIGN.md, sekce 3). */
+h1,
+h2,
+h3 {
+  font-family: var(--font-comfortaa), "Segoe UI", sans-serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+/* Viditelný fokus: obrys 2 px v petrolejové (DESIGN.md, sekce 5, Formulář). */
+:focus-visible {
+  outline: 2px solid #2f4a4a;
+  outline-offset: 2px;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: 1px;
+}
+
+/* Primární tlačítko: zlaté, tmavě modrý text, plně oblé (DESIGN.md, sekce 5, Tlačítko). */
+@layer components {
+  .btn-primary {
+    @apply rounded-full bg-brand-accent font-medium text-brand-navy transition-colors hover:bg-brand-accentHover;
+  }
+  .btn-primary:hover {
+    color: #141d33;
+  }
 }

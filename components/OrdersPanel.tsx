@@ -16,7 +16,7 @@ const fmtDay = (s: string) => {
   return d + ". " + m + ". " + y;
 };
 const czk = (n: number) => n.toLocaleString("cs-CZ") + " Kč";
-const btn = "h-8 px-3 rounded-md border border-gray-300 text-xs inline-flex items-center";
+const btn = "h-8 px-3 rounded-full border border-brand-inkSoft/50 text-xs inline-flex items-center";
 
 function Cancel({ order, onDone }: { order: OrderItem; onDone: (msg: string) => void }) {
   const s = order.signup!;
@@ -71,7 +71,7 @@ function Cancel({ order, onDone }: { order: OrderItem; onDone: (msg: string) => 
           </p>
           <label className="block">
             Vrátit (Kč, 0 = bez vratky, max {info.refundable})
-            <input type="number" min={0} max={info.refundable} value={refund} onChange={(e) => setRefund(e.target.value)} className="mt-1 w-full h-10 border border-gray-300 rounded-md px-2" />
+            <input type="number" min={0} max={info.refundable} value={refund} onChange={(e) => setRefund(e.target.value)} className="mt-1 w-full h-10 border border-brand-inkSoft/60 rounded-md px-2" />
           </label>
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} disabled={!hasMail} />
@@ -79,10 +79,10 @@ function Cancel({ order, onDone }: { order: OrderItem; onDone: (msg: string) => 
           </label>
           {err && <p className="text-red-600">{err}</p>}
           <div className="flex flex-wrap justify-end gap-2">
-            <button onClick={() => setOpen(false)} className="h-9 px-3 rounded-md border border-gray-300 text-sm">
+            <button onClick={() => setOpen(false)} className="h-9 px-3 rounded-full border border-brand-inkSoft/50 text-sm">
               Zpět
             </button>
-            <button onClick={confirm} disabled={busy} className="h-9 px-3 rounded-md bg-red-600 text-white text-sm disabled:opacity-50">
+            <button onClick={confirm} disabled={busy} className="h-9 px-3 rounded-full bg-red-600 text-white text-sm disabled:opacity-50">
               {busy ? "Ruším…" : "Potvrdit storno"}
             </button>
           </div>
@@ -147,7 +147,7 @@ export default function OrdersPanel({ onClose, onOpenTerm }: { onClose: () => vo
     load();
   }
 
-  const pill = (active: boolean) => "h-8 px-3 rounded-md text-xs " + (active ? "bg-gray-900 text-white" : "border border-gray-300 text-gray-600");
+  const pill = (active: boolean) => "h-8 px-3 rounded-md text-xs " + (active ? "btn-primary" : "border border-gray-300 text-gray-600");
 
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4" onClick={(e) => e.target === e.currentTarget && onClose()}>
@@ -173,7 +173,7 @@ export default function OrdersPanel({ onClose, onOpenTerm }: { onClose: () => vo
             </button>
           ))}
         </div>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Hledat podle jména, e-mailu, kódu poukazu, kurzu…" className="w-full h-10 border border-gray-300 rounded-md px-3 text-sm" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Hledat podle jména, e-mailu, kódu poukazu, kurzu…" className="w-full h-10 border border-brand-inkSoft/60 rounded-md px-3 text-sm" />
         {msg && <p className="text-sm text-gray-700">{msg}</p>}
         {error && <p className="text-sm text-red-600">{error}</p>}
         {loading && <p className="text-sm text-gray-400">Načítám…</p>}
