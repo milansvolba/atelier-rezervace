@@ -37,7 +37,7 @@ export default async function MembershipPage(props: { searchParams: Promise<{ to
           <>
             <h1 className="text-xl font-semibold">Členství v klubu</h1>
             {cancelled && (
-              <p className="text-sm bg-amber-50 border border-amber-200 text-amber-900 rounded-md p-3">
+              <p className="text-sm bg-brand-accentSoft/30 border border-brand-accent/60 text-brand-accentDark rounded-md p-3">
                 Platba nebyla dokončena a nic se ti nestrhlo. Můžeš to zkusit znovu.
               </p>
             )}

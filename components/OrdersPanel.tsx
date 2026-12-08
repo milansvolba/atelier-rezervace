@@ -189,7 +189,7 @@ export default function OrdersPanel({ onClose, onOpenTerm }: { onClose: () => vo
               <div key={o.id} className="border border-gray-200 rounded-md text-sm">
                 <button onClick={() => setOpenId(open ? null : o.id)} className="w-full text-left p-3 flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                   <span className="min-w-0">
-                    <span className={"inline-block text-[11px] rounded px-1.5 py-0.5 mr-2 " + (o.kind === "kurz" ? "bg-blue-50 text-blue-700" : "bg-purple-50 text-purple-700")}>{o.kind === "kurz" ? "kurz" : "poukaz"}</span>
+                    <span className={"inline-block text-[11px] rounded px-1.5 py-0.5 mr-2 " + (o.kind === "kurz" ? "bg-brand-sea/10 text-brand-sea" : "bg-brand-accentSoft/50 text-brand-accentDark")}>{o.kind === "kurz" ? "kurz" : "poukaz"}</span>
                     <span className="font-medium">{buyer}</span>
                     <span className="block text-xs text-gray-500 break-words">
                       {o.description}

@@ -586,7 +586,7 @@ function BookingPickerModal({
             >
               {b.startTime}–{b.endTime} · {b.title}
               {b.category === "kurz" && (
-                <span className="ml-2 text-xs bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded">Kurz</span>
+                <span className="ml-2 text-xs bg-brand-accentSoft/60 text-brand-accentDark px-1.5 py-0.5 rounded">Kurz</span>
               )}
             </button>
           ))}
@@ -836,7 +836,7 @@ function BookingDetailModal({
         </div>
 
         {pendingList && (
-          <div className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm space-y-2">
+          <div className="rounded-md border border-brand-accent/60 bg-brand-accentSoft/30 p-3 text-sm space-y-2">
             <p className="font-medium">Na tomto termínu čekají přihlášky ke schválení</p>
             <ul className="list-disc pl-5">
               {pendingList.list.map((p, i) => (
@@ -870,7 +870,7 @@ function BookingDetailModal({
               <p>
                 <span className="text-gray-500">Kde:</span> {RESOURCE_LABELS[booking.resource]}
                 {booking.category === "kurz" && (
-                  <span className="ml-2 text-xs bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded">Kurz</span>
+                  <span className="ml-2 text-xs bg-brand-accentSoft/60 text-brand-accentDark px-1.5 py-0.5 rounded">Kurz</span>
                 )}
               </p>
               <p>
@@ -1199,10 +1199,10 @@ function MembersPanel({ onClose }: { onClose: () => void }) {
         <button onClick={onClose} className="text-gray-400 hover:text-gray-700 text-sm">✕</button>
       </div>
       {requests.length > 0 && (
-        <div className="space-y-2 rounded-md border border-amber-200 bg-amber-50 p-3">
+        <div className="space-y-2 rounded-md border border-brand-accent/60 bg-brand-accentSoft/30 p-3">
           <p className="text-sm font-medium">Žádosti o členství ({requests.length})</p>
           {requests.map((r) => (
-            <div key={r.id} className="text-sm border-t border-amber-200 pt-2 first:border-t-0 first:pt-0">
+            <div key={r.id} className="text-sm border-t border-brand-accent/60 pt-2 first:border-t-0 first:pt-0">
               <p>
                 {r.name} · {r.email}
                 {r.phone ? " · " + r.phone : ""}
@@ -1559,7 +1559,7 @@ function EmailsPanel({ onClose }: { onClose: () => void }) {
                     <span>
                       <span className="text-sm font-medium">{t.label}</span>
                       {t.customized && (
-                        <span className="ml-2 text-xs bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded">upraveno</span>
+                        <span className="ml-2 text-xs bg-brand-accentSoft/60 text-brand-accentDark px-1.5 py-0.5 rounded">upraveno</span>
                       )}
                       <span className="block text-xs text-gray-400 mt-0.5">{t.description}</span>
                     </span>
@@ -2062,7 +2062,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
               >
                 Správa
                 {memberRequestNames.length > 0 && (
-                  <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 rounded-full bg-amber-500 text-white text-xs font-bold">
+                  <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 rounded-full bg-brand-accent text-brand-navy text-xs font-bold">
                     {memberRequestNames.length}
                   </span>
                 )}
@@ -2087,7 +2087,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                       className="flex w-full items-center justify-between px-4 py-2.5 text-left text-gray-700 hover:bg-gray-50"
                     >
                       {label}
-                      {n > 0 && <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 rounded-full bg-amber-500 text-white text-xs font-bold">{n}</span>}
+                      {n > 0 && <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 rounded-full bg-brand-accent text-brand-navy text-xs font-bold">{n}</span>}
                     </button>
                   ))}
                   <a
@@ -2161,10 +2161,10 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
       {isAdmin && memberRequestNames.length + pending.length + pendingSignups.length > 0 && (
         <a
           href="#cekajici-a-nejblizsi"
-          className="lg:hidden flex items-center justify-between gap-3 rounded-xl border-2 border-amber-300 bg-amber-50 px-4 py-3 text-sm"
+          className="lg:hidden flex items-center justify-between gap-3 rounded-xl border-2 border-brand-accent/60 bg-brand-accentSoft/30 px-4 py-3 text-sm"
         >
           <span>
-            <span className="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 mr-2 rounded-full bg-amber-500 text-white text-xs font-bold">
+            <span className="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 mr-2 rounded-full bg-brand-accent text-brand-navy text-xs font-bold">
               {memberRequestNames.length + pending.length + pendingSignups.length}
             </span>
             Čeká na vyřízení
@@ -2177,54 +2177,54 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
       <div className={`grid grid-cols-1 gap-6 items-start ${isAdmin || myBookings.length > 0 ? "lg:grid-cols-[minmax(0,1fr)_340px]" : ""}`}>
       <div id="cekajici-a-nejblizsi" className={`order-2 space-y-6 ${isAdmin || myBookings.length > 0 ? "" : "hidden"}`}>
       {isAdmin && memberRequestNames.length > 0 && (
-        <div className="bg-amber-50 border-2 border-amber-300 rounded-xl p-5 shadow-sm">
+        <div className="bg-brand-accentSoft/30 border-2 border-brand-accent/60 rounded-xl p-5 shadow-sm">
           <div className="flex items-center gap-2 mb-3">
-            <span className="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-full bg-amber-500 text-white text-xs font-bold">
+            <span className="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-full bg-brand-accent text-brand-navy text-xs font-bold">
               {memberRequestNames.length}
             </span>
-            <p className="font-semibold text-amber-900">Žádosti o členství v klubu</p>
+            <p className="font-semibold text-brand-accentDark">Žádosti o členství v klubu</p>
           </div>
-          <p className="text-sm text-amber-950 mb-3">{memberRequestNames.join(", ")}</p>
-          <button onClick={() => setShowMembers(true)} className="h-9 px-3 rounded-md bg-amber-500 text-white text-sm font-medium">
+          <p className="text-sm text-brand-accentDark mb-3">{memberRequestNames.join(", ")}</p>
+          <button onClick={() => setShowMembers(true)} className="h-9 px-3 rounded-full bg-brand-accent hover:bg-brand-accentHover text-brand-navy text-sm font-medium">
             Otevřít a schválit
           </button>
         </div>
       )}
       {isAdmin && pending.length > 0 && (
-        <div className="bg-amber-50 border-2 border-amber-300 rounded-xl p-5 shadow-sm">
+        <div className="bg-brand-accentSoft/30 border-2 border-brand-accent/60 rounded-xl p-5 shadow-sm">
           <div className="flex items-center gap-2 mb-3">
-            <span className="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-full bg-amber-500 text-white text-xs font-bold">
+            <span className="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-full bg-brand-accent text-brand-navy text-xs font-bold">
               {pending.length}
             </span>
-            <p className="font-semibold text-amber-900">Žádosti ke schválení</p>
+            <p className="font-semibold text-brand-accentDark">Žádosti ke schválení</p>
           </div>
           <div className="space-y-3">
             {pending.map((p) => (
-              <div key={p.id} className="border-t border-amber-200 pt-3 first:border-t-0 first:pt-0 space-y-2">
+              <div key={p.id} className="border-t border-brand-accent/60 pt-3 first:border-t-0 first:pt-0 space-y-2">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-sm font-medium text-amber-950">
+                    <p className="text-sm font-medium text-brand-accentDark">
                       {RESOURCE_LABELS[p.resource]} · {fmt(new Date(p.date))} {p.startTime}–{p.endTime}
                       {p.category === "kurz" && (
-                        <span className="ml-2 text-xs bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded">Kurz</span>
+                        <span className="ml-2 text-xs bg-brand-accentSoft text-brand-accentDark px-1.5 py-0.5 rounded">Kurz</span>
                       )}
                     </p>
-                    <p className="text-xs text-amber-800/70">
+                    <p className="text-xs text-brand-accentDark/70">
                       {p.requesterName} · {p.requesterContact}
                       {p.note ? ` · ${p.note}` : ""}
                     </p>
                   </div>
                   <div className="flex gap-2 flex-wrap">
-                    <button onClick={() => decide(p.id, "approve")} className="h-8 px-3 rounded-md bg-white border border-amber-300 text-xs hover:bg-amber-100">
+                    <button onClick={() => decide(p.id, "approve")} className="h-8 px-3 rounded-md bg-white border border-brand-accent/60 text-xs hover:bg-brand-accentSoft/60">
                       Schválit
                     </button>
-                    <button onClick={() => decide(p.id, "reject")} className="h-8 px-3 rounded-md bg-white border border-amber-300 text-xs hover:bg-amber-100">
+                    <button onClick={() => decide(p.id, "reject")} className="h-8 px-3 rounded-md bg-white border border-brand-accent/60 text-xs hover:bg-brand-accentSoft/60">
                       Zamítnout
                     </button>
                   </div>
                 </div>
                 <input
-                  className="w-full h-8 border border-amber-200 rounded-md px-2 text-xs bg-white"
+                  className="w-full h-8 border border-brand-accent/60 rounded-md px-2 text-xs bg-white"
                   placeholder="Poznámka pro žadatele (nepovinné, přidá se do e-mailu s rozhodnutím)"
                   value={noteDrafts[p.id] || ""}
                   onChange={(e) => setNoteDrafts((d) => ({ ...d, [p.id]: e.target.value }))}
@@ -2236,31 +2236,31 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
       )}
 
       {isAdmin && pendingSignups.length > 0 && (
-        <div className="bg-blue-50 border-2 border-blue-300 rounded-xl p-5 shadow-sm">
+        <div className="bg-brand-sea/5 border-2 border-brand-sea/30 rounded-xl p-5 shadow-sm">
           <div className="flex items-center gap-2 mb-3">
-            <span className="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-full bg-blue-500 text-white text-xs font-bold">
+            <span className="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-full bg-brand-sea text-white text-xs font-bold">
               {pendingSignups.length}
             </span>
-            <p className="font-semibold text-blue-900">Přihlášky na kurzy</p>
+            <p className="font-semibold text-brand-sea">Přihlášky na kurzy</p>
           </div>
           <div className="space-y-3">
             {pendingSignups.map((s) => (
-              <div key={s.id} className="border-t border-blue-200 pt-3 first:border-t-0 first:pt-0 space-y-2">
+              <div key={s.id} className="border-t border-brand-sea/30 pt-3 first:border-t-0 first:pt-0 space-y-2">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-sm font-medium text-blue-950">
+                    <p className="text-sm font-medium text-brand-sea">
                       {signupBookingTitle(s.bookingId)} · {signupBookingDate(s.bookingId)}
                     </p>
-                    <p className="text-xs text-blue-800/70">
+                    <p className="text-xs text-brand-sea/70">
                       {s.name} · {s.contact}{s.phone ? " · tel. " + s.phone : ""} · {s.people} {s.people === 1 ? "osoba" : "osoby/osob"}
                       {s.note ? ` · ${s.note}` : ""}
                     </p>
                   </div>
                   <div className="flex gap-2 flex-wrap">
-                    <button onClick={() => decideSignup(s.id, "approve")} className="h-8 px-3 rounded-md bg-white border border-blue-300 text-xs hover:bg-blue-100">
+                    <button onClick={() => decideSignup(s.id, "approve")} className="h-8 px-3 rounded-md bg-white border border-brand-sea/30 text-xs hover:bg-brand-sea/10">
                       Schválit
                     </button>
-                    <button onClick={() => decideSignup(s.id, "reject")} className="h-8 px-3 rounded-md bg-white border border-blue-300 text-xs hover:bg-blue-100">
+                    <button onClick={() => decideSignup(s.id, "reject")} className="h-8 px-3 rounded-md bg-white border border-brand-sea/30 text-xs hover:bg-brand-sea/10">
                       Zamítnout
                     </button>
                   </div>
@@ -2329,7 +2329,7 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                     <p className="text-xs text-gray-500">
                       {d.billing?.company && d.billing?.name ? d.billing.name + " · " : ""}{d.billing?.email}{addr ? " · " + addr : ""}{idsLine(d.billing) ? " · " + idsLine(d.billing) : ""}
                     </p>
-                    {icoMissing(d.billing) && <p className="text-xs text-amber-700">Chybí IČO: zákazník nakupuje na firmu. Dohledej ho v ARES (Caflou).</p>}
+                    {icoMissing(d.billing) && <p className="text-xs text-brand-accentDark">Chybí IČO: zákazník nakupuje na firmu. Dohledej ho v ARES (Caflou).</p>}
                   </div>
                   {d.correctionNeeded && d.status === "pending" && d.refundedCzk >= d.amountCzk ? (
                     <button onClick={() => dokladVoid(d.id)} className="h-8 px-3 rounded-full border border-brand-inkSoft/50 text-xs shrink-0">Uzavřít bez dokladu</button>

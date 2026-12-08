@@ -593,7 +593,7 @@ export default function KurzyPage() {
         </p>
       )}
       {payResult === "cancel" && (
-        <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-4">
+        <p className="text-sm text-brand-accentDark bg-brand-accentSoft/30 border border-brand-accent/60 rounded-xl p-4">
           {t("kurzy.pay.cancel")}
         </p>
       )}
@@ -668,7 +668,7 @@ export default function KurzyPage() {
           </div>
         )}
         {terminGone && !selectedCourse && (
-          <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-4">{t("kurzy.termin.gone")}</p>
+          <p className="text-sm text-brand-accentDark bg-brand-accentSoft/30 border border-brand-accent/60 rounded-xl p-4">{t("kurzy.termin.gone")}</p>
         )}
         {!loading && courses.length === 0 && (
           <p className="text-sm text-gray-500 bg-white border border-gray-200 rounded-xl p-5">
@@ -773,8 +773,8 @@ export default function KurzyPage() {
                       <div className="flex items-center justify-between gap-3 text-sm">
                         <span>
                           Slevový kód <strong>{promo.code}</strong>: {promo.text}
-                          {signupPeople > promo.maxPeople && <span className="block text-xs text-amber-800">Tento kód platí nejvýše pro {promo.maxPeople} {promo.maxPeople === 1 ? "místo" : promo.maxPeople <= 4 ? "místa" : "míst"}. Snižte prosím počet míst, jinak objednávku nepůjde dokončit.</span>}
-                          {quote && !quote.promoApplied && <span className="block text-xs text-amber-800">U vaší objednávky je výhodnější množstevní sleva, kód se proto nepoužije a zůstane vám.</span>}
+                          {signupPeople > promo.maxPeople && <span className="block text-xs text-brand-accentDark">Tento kód platí nejvýše pro {promo.maxPeople} {promo.maxPeople === 1 ? "místo" : promo.maxPeople <= 4 ? "místa" : "míst"}. Snižte prosím počet míst, jinak objednávku nepůjde dokončit.</span>}
+                          {quote && !quote.promoApplied && <span className="block text-xs text-brand-accentDark">U vaší objednávky je výhodnější množstevní sleva, kód se proto nepoužije a zůstane vám.</span>}
                         </span>
                         <button type="button" onClick={() => { setPromo(null); setPromoInput(""); }} className="text-xs underline shrink-0">
                           Odebrat
@@ -841,7 +841,7 @@ export default function KurzyPage() {
                   </div>
                 )}
                 {!voucherInfo && !isOneOff && signupPeople >= 6 && (selectedCourse.spotsLeft === null || selectedCourse.spotsLeft > 6) && (
-                  <div className="flex items-center justify-between gap-3 flex-wrap text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md p-3">
+                  <div className="flex items-center justify-between gap-3 flex-wrap text-xs text-brand-accentDark bg-brand-accentSoft/30 border border-brand-accent/60 rounded-md p-3">
                     <p className="min-w-0 flex-1">{t("kurzy.step2.maxSeats", { max: "6" })}</p>
                     <button
                       type="button"
@@ -852,7 +852,7 @@ export default function KurzyPage() {
                           document.getElementById("custom-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
                         });
                       }}
-                      className="h-9 px-4 rounded-md border border-amber-300 bg-white text-gray-900 text-sm shrink-0"
+                      className="h-9 px-4 rounded-md border border-brand-accent/60 bg-white text-gray-900 text-sm shrink-0"
                     >
                       {t("kurzy.step2.maxSeatsButton")}
                     </button>

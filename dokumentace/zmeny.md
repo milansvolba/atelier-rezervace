@@ -6,6 +6,10 @@ Historie do 13. 8. 2026 je zpětně sepsaná souhrnně (podle dokončených úko
 
 ---
 
+## 2026-12-08 — Rezervační aplikace v designu webu, část 2: admin, členství, poděkování (PR čeká na sloučení Milanem)
+- **Co:** jen vzhled. Žlutá/oranžová (amber) v adminu a na zákaznických stránkách nahrazena paletou webu (jemný zlatý podklad, tmavě zlatý text, zlatý odznak s tmavě modrým textem). Modrá a fialová (přihlášky, štítek kurz/poukaz v Objednávkách) nahrazena petrolejovou a zlatou. Červená (chyby, storno) a zelená (úspěch) zůstaly, mají funkční význam. Tlačítko „Otevřít a schválit“ a tlačítka na stránce poděkování mají kulatý tvar jako ostatní.
+- **Ověřeno:** `tsc` bez chyb; prohlížeč s napodobeným API: `/admin` (kalendář, žádosti), okna Objednávky, E-maily, Slevové kódy, Účty, `/clenstvi`, `/dekujeme`; bez vodorovného přetékání. Okna z menu Správa jen na šířce 1280 px; mobil jen hlavní strana adminu, členství a poděkování.
+
 ## 2026-12-08 — Rezervační aplikace v designu webu: zákaznické stránky + admin (PR čeká na sloučení Milanem)
 - **Proč:** aplikace vypadala jinak než web (černá tlačítka, jiná šedá, jiné zaoblení, zelené a červené barvy kalendáře).
 - **Co:** jen vzhled, texty beze změny (kromě věty pod kalendářem: už nezmiňuje „zelenou“, odkazuje na legendu). Zlatá tlačítka s tmavě modrým textem a pill tvarem (`.btn-primary`), obrysová tlačítka pill, pole s jemnějším okrajem, neutrální škála šedé a zaoblení (8/14 px) jako na webu, nadpisy Comfortaa, viditelný fokus (2 px petrolej). Kalendář veřejný i admin v nové paletě (volno / rezervováno / čeká / příprava), změněno 13 souborů.

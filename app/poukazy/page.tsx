@@ -199,7 +199,7 @@ export default function PoukazyPage() {
         </p>
       </div>
       {result === "cancel" && (
-        <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-4">Platba nebyla dokončena. Můžete to zkusit znovu.</p>
+        <p className="text-sm text-brand-accentDark bg-brand-accentSoft/30 border border-brand-accent/60 rounded-xl p-4">Platba nebyla dokončena. Můžete to zkusit znovu.</p>
       )}
       <form onSubmit={submit} className="bg-white border border-gray-200 rounded-xl p-5 space-y-4">
         <input type="text" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
@@ -222,7 +222,7 @@ export default function PoukazyPage() {
           </div>
           <p className="text-xs text-gray-500 mt-1">Čím víc osob, tím větší skupinová sleva (od 2 osob).</p>
           {people >= 6 && (
-            <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md p-2 mt-2">
+            <p className="text-xs text-brand-accentDark bg-brand-accentSoft/30 border border-brand-accent/60 rounded-md p-2 mt-2">
               Online lze zaplatit poukaz nejvýše pro 6 osob. Pro větší skupinu nám prosím napište a domluvíme se.
             </p>
           )}
@@ -298,7 +298,7 @@ export default function PoukazyPage() {
             <div className="flex items-center justify-between gap-3 text-sm">
               <span>
                 Slevový kód <strong>{promo.code}</strong>: {promo.text}
-                {!price.promoApplied && <span className="block text-xs text-amber-800">U vaší objednávky je výhodnější množstevní sleva, kód se proto nepoužije a zůstane vám.</span>}
+                {!price.promoApplied && <span className="block text-xs text-brand-accentDark">U vaší objednávky je výhodnější množstevní sleva, kód se proto nepoužije a zůstane vám.</span>}
               </span>
               <button type="button" onClick={() => { setPromo(null); setPromoInput(""); }} className="text-xs underline shrink-0">Odebrat</button>
             </div>
