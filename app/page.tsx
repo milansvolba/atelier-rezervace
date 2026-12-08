@@ -462,12 +462,12 @@ export default function PublicPage() {
           )}
 
           {date && conflictingBooking && (
-            <div className="bg-amber-50 border border-amber-200 rounded-md p-3 text-xs text-amber-800">
+            <div className="bg-brand-accentSoft/30 border border-brand-accent/60 rounded-md p-3 text-xs text-brand-accentDark">
               Tento termín už je obsazený. Vyberte prosím jiný čas nebo den.
             </div>
           )}
           {date && !conflictingBooking && prepConflict && (
-            <div className="bg-amber-50 border border-amber-200 rounded-md p-3 text-xs text-amber-800">{prepMessage("public", prepConflict.kind)}</div>
+            <div className="bg-brand-accentSoft/30 border border-brand-accent/60 rounded-md p-3 text-xs text-brand-accentDark">{prepMessage("public", prepConflict.kind)}</div>
           )}
 
           <label className="block text-sm">

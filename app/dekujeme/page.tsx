@@ -73,7 +73,7 @@ export default function DekujemePage() {
       .finally(() => setLoaded(true));
   }, []);
 
-  const btn = "inline-flex items-center justify-center h-10 px-4 rounded-md text-sm";
+  const btn = "inline-flex items-center justify-center h-10 px-4 rounded-full text-sm";
 
   return (
     <main className="max-w-2xl mx-auto px-4 py-8 space-y-6">
@@ -97,7 +97,7 @@ export default function DekujemePage() {
               <a href={googleCalendarUrl(course)} target="_blank" rel="noopener noreferrer" className={btn + " btn-primary"}>
                 Google Kalendář
               </a>
-              <a href={icsDataUrl(course)} download="kurz-ateliernapobrezi.ics" className={btn + " border border-gray-300"}>
+              <a href={icsDataUrl(course)} download="kurz-ateliernapobrezi.ics" className={btn + " border border-brand-inkSoft/50"}>
                 Apple, Outlook a další (.ics)
               </a>
             </div>
