@@ -300,6 +300,7 @@ nebo „Platba byla zrušena, místo jsme neuložili“. `NÁVRH`
 - Alt text popisuje, co je na fotce (ne název souboru).
 - Jednoduchá čeština, věty do cca 20 slov, žádný žargon bez vysvětlení.
 - „Přeskočit na obsah“ je první prvek stránky.
+- Čitelnost a ovladatelnost na mobilu (platí i pro admin, schváleno Milanem 2026-12-08): text ovládacích prvků na mobilu aspoň 16 px (menu a seznamy voleb kolem 18 px), tlačítka a řádky menu vysoké aspoň 40 px, text tmavý (ne světle šedý), rozbalovací menu nikdy nepřesahuje okraj displeje. Při každé změně ověřit na šířce 360 px.
 
 ## 7. Pokyny pro AI agenty (Agent Prompt Guide)
 
