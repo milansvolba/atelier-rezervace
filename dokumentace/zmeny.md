@@ -6,6 +6,12 @@ Historie do 13. 8. 2026 je zpětně sepsaná souhrnně (podle dokončených úko
 
 ---
 
+## 2026-12-08 — Admin: měsíc jako výchozí pohled + box vybraného dne, širší kalendář na monitoru, větší menu v hlavičce (PR čeká na sloučení Milanem)
+- **Proč:** návrh UX (vzor „měsíční mřížka nahoře, seznam vybraného dne pod ní“: Mantine MobileMonthView, LG kalendář, Google Calendar) a pravidlo čitelnosti v DESIGN.md.
+- **Co:** admin se otevírá na měsíci. Klepnutí na den ho vybere (zvýrazněný rámeček) a pod mřížkou se ukáže box dne: seznam rezervací s časem a místem (klepnutí = detail), tlačítka „Přidat rezervaci“ a „Otevřít den“; prázdný den = „Volno celý den.“ Obsazený den má kromě barvy i tečku (stav není jen barvou) a buňka má popisek pro čtečky. Buňky měsíce jsou na mobilu 48 px, na monitoru až 80 px. Na velmi širokém monitoru (od 1536 px) jsou karty vpravo (Žádosti, Doklad, Poukazy…) ve dvou sloupcích. Menu v hlavičce zákaznických stránek (Rezervace, Kurzy, Přihlásit): 18 px na mobilu, výška 44 px, tmavší text.
+- **Bezpečnost (posouzeno):** beze změny oprávnění. Jen zobrazení dat, která prohlížeč už dostal (server dál filtruje: veřejnost vidí jen obsazenost, přihlášení vše); žádné nové API, žádné nové vstupy, uložení rezervace jde přes stejnou cestu a ověření na serveru. Veřejný kalendář a platby nedotčeny.
+- **Ověřeno:** v prohlížeči s napodobeným API na 360, 768, 1280 a 1700 px: nic nepřetéká, box dne ukazuje rezervaci, dva sloupce karet na 1700 px. Na skutečném telefonu zatím ne.
+
 ## 2026-12-08 — Admin na mobilu: týden jako přehled po dnech (PR čeká na sloučení Milanem)
 - **Proč:** týdenní tabulka (7 úzkých sloupců) se na mobilu musela posouvat do strany a těžko se četla. Podle doporučení pro mobilní tabulky (Nielsen Norman Group, Smashing Magazine: místo tabulky seznam, ukázat jen to podstatné) se na mobilu ukazuje seznam dnů.
 - **Co:** na mobilu (pod 640 px) pohled Týden = karta pro každý den, v ní jen obsazená místa s časem (volné se nevypisují, prázdný den = „Vše volno“; akce na celý ateliér = jeden řádek „Celý ateliér“). Klepnutí na řádek dělá totéž co dřív na buňku tabulky; „Otevřít den“ přepne na denní pohled. Řádky jsou aspoň 44 px vysoké, písmo 16 px. Na monitoru zůstává tabulka beze změny.

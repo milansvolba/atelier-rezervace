@@ -1696,7 +1696,8 @@ function ReferralStatsPanel({ onClose }: { onClose: () => void }) {
 }
 
 function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout: () => void }) {
-  const [view, setView] = useState<ViewMode>("week");
+  const [view, setView] = useState<ViewMode>("month");
+  const [selectedDay, setSelectedDay] = useState<string>(() => iso(new Date()));
   const [anchor, setAnchor] = useState(new Date());
   const [filterResource, setFilterResource] = useState<ResourceId | "summary">("summary");
   const [bookings, setBookings] = useState<Booking[]>([]);
@@ -2229,8 +2230,8 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
       )}
 
       {/* Široká obrazovka: kalendář vlevo, co čeká na schválení a nejbližší akce vpravo. Na menších jeden sloupec jako dřív. */}
-      <div className={`grid grid-cols-1 gap-6 items-start ${isAdmin || myBookings.length > 0 ? "lg:grid-cols-[minmax(0,1fr)_340px]" : ""}`}>
-      <div id="cekajici-a-nejblizsi" className={`order-2 space-y-6 ${isAdmin || myBookings.length > 0 ? "" : "hidden"}`}>
+      <div className={`grid grid-cols-1 gap-6 items-start ${isAdmin || myBookings.length > 0 ? "lg:grid-cols-[minmax(0,1fr)_340px] 2xl:grid-cols-[minmax(0,1fr)_700px]" : ""}`}>
+      <div id="cekajici-a-nejblizsi" className={`order-2 space-y-6 2xl:space-y-0 2xl:grid 2xl:grid-cols-2 2xl:gap-6 2xl:items-start ${isAdmin || myBookings.length > 0 ? "" : "hidden"}`}>
       {isAdmin && memberRequestNames.length > 0 && (
         <div className="bg-brand-accentSoft/30 border-2 border-brand-accent/60 rounded-xl p-5 shadow-sm">
           <div className="flex items-center gap-2 mb-3">
@@ -2806,6 +2807,10 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                           <button
                             key={di}
                             onClick={() => {
+                              if (view === "month") {
+                                setSelectedDay(dISO);
+                                return;
+                              }
                               if (filterResource !== "summary") {
                                 const eff = effectiveStatus(filterResource, dISO, bookings);
                                 if (eff.kind === "confirmed" && eff.items.length === 1) {
@@ -2827,11 +2832,14 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
                               });
                             }}
                             title={title}
-                            className={`${view === "month" ? "h-11 sm:h-14" : "aspect-square"} rounded-sm text-[10px] sm:text-xs flex items-center justify-center ${cellClasses(
+                            aria-label={`${d.getDate()}. ${month + 1}. ${title}`}
+                            aria-pressed={view === "month" ? dISO === selectedDay : undefined}
+                            className={`${view === "month" ? "h-12 sm:h-16 lg:h-20 flex-col gap-0.5" : "aspect-square"} rounded-sm text-[10px] sm:text-xs flex items-center justify-center ${view === "month" && dISO === selectedDay ? "ring-2 ring-brand-sea ring-offset-1" : ""} ${cellClasses(
                               kind as Effective["kind"]
                             )}`}
                           >
-                            {view === "year" ? "" : d.getDate()}
+                            {view === "year" ? "" : <span className={view === "month" ? "text-base sm:text-lg font-medium" : ""}>{d.getDate()}</span>}
+                            {view === "month" && kind !== "free" && <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-brand-ink/60" />}
                           </button>
                         );
                       })}
@@ -2843,6 +2851,59 @@ function AdminDashboard({ session, onLogout }: { session: SessionUser; onLogout:
           })()}
         </div>
       )}
+
+      {view === "month" && (() => {
+        const dayBookings = bookings
+          .filter((b) => b.date === selectedDay && b.status !== "rejected")
+          .sort((a, b) => (a.startTime < b.startTime ? -1 : 1));
+        const sel = new Date(selectedDay + "T12:00:00");
+        const dayIdx = (sel.getDay() + 6) % 7;
+        return (
+          <section aria-live="polite" className="bg-white border border-gray-200 rounded-xl p-4 sm:p-5">
+            <h2 className="text-lg font-medium mb-2">
+              {DAY_NAMES_MON_FIRST[dayIdx]} {sel.getDate()}. {sel.getMonth() + 1}. {sel.getFullYear()}
+            </h2>
+            {dayBookings.length === 0 ? (
+              <p className="text-base text-gray-700 mb-3">Volno celý den.</p>
+            ) : (
+              <ul className="space-y-2 mb-3">
+                {dayBookings.map((b) => (
+                  <li key={b.id}>
+                    <button
+                      onClick={() => setDetailBooking(b)}
+                      className={`flex w-full items-center justify-between gap-3 rounded-md px-3 min-h-[44px] text-base text-left ${
+                        b.status === "pending" ? "bg-cal-pending text-cal-pendingInk" : "bg-cal-taken text-brand-ink"
+                      }`}
+                    >
+                      <span>
+                        {b.title} <span className="text-sm opacity-80">· {RESOURCE_LABELS[b.resource]}</span>
+                      </span>
+                      <span className="font-medium whitespace-nowrap">
+                        {b.status === "pending" ? "čeká · " : ""}
+                        {b.startTime}–{b.endTime}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => setQuickAdd({ resource: filterResource === "summary" ? "stul1" : filterResource, date: selectedDay })}
+                className="h-11 px-4 text-base btn-primary"
+              >
+                Přidat rezervaci
+              </button>
+              <button
+                onClick={() => goto("day", sel)}
+                className="h-11 px-4 rounded-full border border-brand-inkSoft/50 text-base text-gray-800 hover:bg-gray-50"
+              >
+                Otevřít den
+              </button>
+            </div>
+          </section>
+        );
+      })()}
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:text-xs text-gray-700 sm:text-gray-500">
         <span className="flex items-center gap-1.5">
