@@ -16,7 +16,7 @@ const fmtDay = (s: string) => {
   return d + ". " + m + ". " + y;
 };
 const czk = (n: number) => n.toLocaleString("cs-CZ") + " Kč";
-const btn = "h-8 px-3 rounded-full border border-brand-inkSoft/50 text-xs inline-flex items-center";
+const btn = "h-8 px-3 rounded-full border border-brand-inkSoft/50 text-sm sm:text-xs inline-flex items-center";
 
 function Cancel({ order, onDone }: { order: OrderItem; onDone: (msg: string) => void }) {
   const s = order.signup!;
@@ -60,9 +60,9 @@ function Cancel({ order, onDone }: { order: OrderItem; onDone: (msg: string) => 
       </button>
     );
   return (
-    <div className="w-full rounded-md bg-gray-50 border border-gray-200 p-3 space-y-2 text-sm">
+    <div className="w-full rounded-md bg-gray-50 border border-gray-200 p-3 space-y-2 text-base sm:text-sm">
       {!info ? (
-        <p className="text-gray-500">{err || "Načítám…"}</p>
+        <p className="text-gray-700 sm:text-gray-500">{err || "Načítám…"}</p>
       ) : (
         <>
           <p>
@@ -79,10 +79,10 @@ function Cancel({ order, onDone }: { order: OrderItem; onDone: (msg: string) => 
           </label>
           {err && <p className="text-red-600">{err}</p>}
           <div className="flex flex-wrap justify-end gap-2">
-            <button onClick={() => setOpen(false)} className="h-9 px-3 rounded-full border border-brand-inkSoft/50 text-sm">
+            <button onClick={() => setOpen(false)} className="h-9 px-3 rounded-full border border-brand-inkSoft/50 text-base sm:text-sm">
               Zpět
             </button>
-            <button onClick={confirm} disabled={busy} className="h-9 px-3 rounded-full bg-red-600 text-white text-sm disabled:opacity-50">
+            <button onClick={confirm} disabled={busy} className="h-9 px-3 rounded-full bg-red-600 text-white text-base sm:text-sm disabled:opacity-50">
               {busy ? "Ruším…" : "Potvrdit storno"}
             </button>
           </div>
@@ -95,8 +95,8 @@ function Cancel({ order, onDone }: { order: OrderItem; onDone: (msg: string) => 
 function Row({ k, v }: { k: string; v?: React.ReactNode }) {
   if (v == null || v === "" || v === false) return null;
   return (
-    <p className="text-xs text-gray-600">
-      <span className="text-gray-400">{k}: </span>
+    <p className="text-sm sm:text-xs text-gray-600">
+      <span className="text-gray-600 sm:text-gray-400">{k}: </span>
       {v}
     </p>
   );
@@ -147,18 +147,18 @@ export default function OrdersPanel({ onClose, onOpenTerm }: { onClose: () => vo
     load();
   }
 
-  const pill = (active: boolean) => "h-8 px-3 rounded-md text-xs " + (active ? "btn-primary" : "border border-gray-300 text-gray-600");
+  const pill = (active: boolean) => "h-8 px-3 rounded-md text-sm sm:text-xs " + (active ? "btn-primary" : "border border-gray-300 text-gray-600");
 
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="bg-white rounded-xl p-5 w-full max-w-3xl space-y-3 max-h-[88vh] overflow-y-auto">
         <div className="flex items-center justify-between">
           <p className="font-medium">Objednávky ({shown.length})</p>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-700 text-sm" aria-label="Zavřít">
+          <button onClick={onClose} className="text-gray-600 sm:text-gray-400 hover:text-gray-700 text-base sm:text-sm" aria-label="Zavřít">
             ✕
           </button>
         </div>
-        <p className="text-xs text-gray-500">Online zaplacené objednávky kurzů a dárkových poukazů. Členství tu není. Archiv: kurz po termínu nebo stornovaný, poukaz uplatněný, propadlý nebo plně vrácený.</p>
+        <p className="text-sm sm:text-xs text-gray-700 sm:text-gray-500">Online zaplacené objednávky kurzů a dárkových poukazů. Členství tu není. Archiv: kurz po termínu nebo stornovaný, poukaz uplatněný, propadlý nebo plně vrácený.</p>
 
         <div className="flex flex-wrap gap-2">
           {([["aktivni", "Aktivní"], ["archiv", "Archiv"], ["vse", "Vše"]] as const).map(([k, t]) => (
@@ -173,11 +173,11 @@ export default function OrdersPanel({ onClose, onOpenTerm }: { onClose: () => vo
             </button>
           ))}
         </div>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Hledat podle jména, e-mailu, kódu poukazu, kurzu…" className="w-full h-10 border border-brand-inkSoft/60 rounded-md px-3 text-sm" />
-        {msg && <p className="text-sm text-gray-700">{msg}</p>}
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        {loading && <p className="text-sm text-gray-400">Načítám…</p>}
-        {!loading && shown.length === 0 && !error && <p className="text-sm text-gray-400">Nic k zobrazení.</p>}
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Hledat podle jména, e-mailu, kódu poukazu, kurzu…" className="w-full h-10 border border-brand-inkSoft/60 rounded-md px-3 text-base sm:text-sm" />
+        {msg && <p className="text-base sm:text-sm text-gray-700">{msg}</p>}
+        {error && <p className="text-base sm:text-sm text-red-600">{error}</p>}
+        {loading && <p className="text-base sm:text-sm text-gray-600 sm:text-gray-400">Načítám…</p>}
+        {!loading && shown.length === 0 && !error && <p className="text-base sm:text-sm text-gray-600 sm:text-gray-400">Nic k zobrazení.</p>}
 
         <div className="space-y-2">
           {shown.map((o) => {
@@ -186,22 +186,22 @@ export default function OrdersPanel({ onClose, onOpenTerm }: { onClose: () => vo
             const phone = o.signup?.phone || o.voucher?.buyerPhone || o.billing?.phone || "";
             const open = openId === o.id;
             return (
-              <div key={o.id} className="border border-gray-200 rounded-md text-sm">
+              <div key={o.id} className="border border-gray-200 rounded-md text-base sm:text-sm">
                 <button onClick={() => setOpenId(open ? null : o.id)} className="w-full text-left p-3 flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                   <span className="min-w-0">
-                    <span className={"inline-block text-[11px] rounded px-1.5 py-0.5 mr-2 " + (o.kind === "kurz" ? "bg-brand-sea/10 text-brand-sea" : "bg-brand-accentSoft/50 text-brand-accentDark")}>{o.kind === "kurz" ? "kurz" : "poukaz"}</span>
+                    <span className={"inline-block text-xs sm:text-[11px] rounded px-1.5 py-0.5 mr-2 " + (o.kind === "kurz" ? "bg-brand-sea/10 text-brand-sea" : "bg-brand-accentSoft/50 text-brand-accentDark")}>{o.kind === "kurz" ? "kurz" : "poukaz"}</span>
                     <span className="font-medium">{buyer}</span>
-                    <span className="block text-xs text-gray-500 break-words">
+                    <span className="block text-sm sm:text-xs text-gray-700 sm:text-gray-500 break-words">
                       {o.description}
                       {o.term ? " · " + fmtDay(o.term.date) + " " + o.term.startTime : ""}
                       {o.voucher ? " · " + o.voucher.code : ""}
                     </span>
                   </span>
-                  <span className="text-right text-xs text-gray-500 shrink-0">
-                    <span className="block text-sm text-gray-900">{czk(o.amountCzk)}</span>
+                  <span className="text-right text-sm sm:text-xs text-gray-700 sm:text-gray-500 shrink-0">
+                    <span className="block text-base sm:text-sm text-gray-900">{czk(o.amountCzk)}</span>
                     {o.refundedCzk > 0 && <span className="block text-red-700">vráceno {czk(o.refundedCzk)}</span>}
                     zaplaceno {fmtD(o.paidAt)}
-                    {o.archived && <span className="block text-gray-400">archiv</span>}
+                    {o.archived && <span className="block text-gray-600 sm:text-gray-400">archiv</span>}
                   </span>
                 </button>
                 {open && (

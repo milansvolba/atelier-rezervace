@@ -105,21 +105,21 @@ export default function PromoAdmin({ onClose }: { onClose: () => void }) {
   const shown = inBatch.filter((r) => (isFree(r) && show.free) || (r.status === "used" && show.used) || (r.status === "void" && show.void));
   const printable = inBatch.filter(isFree);
 
-  const input = "mt-1 w-full h-9 border border-brand-inkSoft/60 rounded-md px-2 text-sm";
+  const input = "mt-1 w-full h-9 border border-brand-inkSoft/60 rounded-md px-2 text-base sm:text-sm";
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="bg-white rounded-xl p-5 w-full max-w-3xl space-y-4 max-h-[88vh] overflow-y-auto">
         <div className="flex items-center justify-between">
           <p className="font-medium">Slevové kódy</p>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-700 text-sm">✕</button>
+          <button onClick={onClose} className="text-gray-600 sm:text-gray-400 hover:text-gray-700 text-base sm:text-sm">✕</button>
         </div>
-        <p className="text-xs text-gray-500">
+        <p className="text-sm sm:text-xs text-gray-700 sm:text-gray-500">
           Každý kód jde použít jen jednou a spotřebuje se až po zaplacení. Sleva se týká jen ceny kurzu (ne odlitků) a nesčítá se s množstevní slevou: platí výhodnější. S dárkovým poukazem se kód nespojí.
         </p>
 
         <div className="flex gap-1 border-b border-gray-200">
           {([["prehled", "Přehled kódů"], ["vytvorit", "Vytvořit kódy"]] as const).map(([k, t]) => (
-            <button key={k} type="button" onClick={() => setTab(k)} className={"px-3 py-2 text-sm -mb-px border-b-2 " + (tab === k ? "border-gray-900 font-medium" : "border-transparent text-gray-500 hover:text-gray-800")}>
+            <button key={k} type="button" onClick={() => setTab(k)} className={"px-3 py-2 text-base sm:text-sm -mb-px border-b-2 " + (tab === k ? "border-gray-900 font-medium" : "border-transparent text-gray-700 sm:text-gray-500 hover:text-gray-800")}>
               {t}
             </button>
           ))}
@@ -127,54 +127,54 @@ export default function PromoAdmin({ onClose }: { onClose: () => void }) {
 
         {tab === "vytvorit" && (
         <form onSubmit={create} className="grid grid-cols-2 md:grid-cols-3 gap-3 border border-gray-200 rounded-md p-3">
-          <label className="text-sm">Počet kódů
+          <label className="text-base sm:text-sm">Počet kódů
             <input className={input} type="number" min={1} max={200} value={count} onChange={(e) => setCount(e.target.value)} />
           </label>
-          <label className="text-sm">Nejvýš míst na kód
+          <label className="text-base sm:text-sm">Nejvýš míst na kód
             <input className={input} type="number" min={1} max={6} value={maxPeople} onChange={(e) => setMaxPeople(e.target.value)} />
           </label>
-          <label className="text-sm">Typ slevy
+          <label className="text-base sm:text-sm">Typ slevy
             <select className={input} value={kind} onChange={(e) => { const k = e.target.value as "percent" | "fixed_price"; setKind(k); setValue(k === "percent" ? "20" : "30"); }}>
               <option value="percent">Procenta z ceny kurzu</option>
               <option value="fixed_price">Pevná cena kurzu za osobu (Kč)</option>
             </select>
           </label>
-          <label className="text-sm">{kind === "percent" ? "Sleva (%)" : "Výsledná cena kurzu (Kč, min. 15)"}
+          <label className="text-base sm:text-sm">{kind === "percent" ? "Sleva (%)" : "Výsledná cena kurzu (Kč, min. 15)"}
             <input className={input} type="number" min={kind === "percent" ? 1 : 15} max={kind === "percent" ? 100 : 100000} value={value} onChange={(e) => setValue(e.target.value)} />
           </label>
-          <label className="text-sm">Kde platí
+          <label className="text-base sm:text-sm">Kde platí
             <select className={input} value={scope} onChange={(e) => setScope(e.target.value as "kurz" | "poukaz" | "oboje")}>
               <option value="kurz">Jen kurz</option>
               <option value="poukaz">Jen dárkový poukaz</option>
               <option value="oboje">Kurz i poukaz</option>
             </select>
           </label>
-          <label className="text-sm">Jen na termín (nepovinné)
+          <label className="text-base sm:text-sm">Jen na termín (nepovinné)
             <select className={input} disabled={scope === "poukaz"} value={scope === "poukaz" ? "" : bookingId} onChange={(e) => setBookingId(e.target.value)}>
               <option value="">Všechny termíny</option>
               {terms.map((t) => <option key={t.id} value={t.id}>{t.title} · {fmtD(t.date)}</option>)}
             </select>
           </label>
-          <label className="text-sm">Platí do (včetně)
+          <label className="text-base sm:text-sm">Platí do (včetně)
             <input className={input} type="date" value={expiresOn} onChange={(e) => setExpiresOn(e.target.value)} />
           </label>
-          <label className="text-sm">Název dávky (pro vás)
+          <label className="text-base sm:text-sm">Název dávky (pro vás)
             <input className={input} maxLength={80} placeholder="např. Firemní akce 26. 11." value={label} onChange={(e) => setLabel(e.target.value)} />
           </label>
-          <label className="text-sm col-span-2 md:col-span-3">Text na kupónu (nepovinné, vytiskne se pod slevou)
+          <label className="text-base sm:text-sm col-span-2 md:col-span-3">Text na kupónu (nepovinné, vytiskne se pod slevou)
             <input className={input} maxLength={60} placeholder="např. Pro účastníky Vánočního coworkshopu" value={printText} onChange={(e) => setPrintText(e.target.value)} />
           </label>
           <div className="col-span-2 md:col-span-3 flex items-center gap-3">
-            <button disabled={busy} className="h-9 px-4 text-sm disabled:opacity-60 btn-primary">{busy ? "Vytvářím…" : "Vytvořit kódy"}</button>
-            {error && <span className="text-sm text-red-700">{error}</span>}
+            <button disabled={busy} className="h-9 px-4 text-base sm:text-sm disabled:opacity-60 btn-primary">{busy ? "Vytvářím…" : "Vytvořit kódy"}</button>
+            {error && <span className="text-base sm:text-sm text-red-700">{error}</span>}
           </div>
         </form>
         )}
 
         {tab === "prehled" && (<>
-        {error && <p className="text-sm text-red-700">{error}</p>}
+        {error && <p className="text-base sm:text-sm text-red-700">{error}</p>}
         {created && (
-          <div className="rounded-md bg-green-50 border border-green-200 p-3 text-sm flex items-center justify-between gap-3 flex-wrap">
+          <div className="rounded-md bg-green-50 border border-green-200 p-3 text-base sm:text-sm flex items-center justify-between gap-3 flex-wrap">
             <span>Vytvořeno {created.n} kódů.</span>
             <a className="h-8 px-3 inline-flex items-center btn-primary" target="_blank" rel="noreferrer"
               href={"/api/admin/promo/pdf?ids=" + created.ids.slice(0, 200).join(",")}>
@@ -182,7 +182,7 @@ export default function PromoAdmin({ onClose }: { onClose: () => void }) {
             </a>
           </div>
         )}
-        <div className="flex items-center gap-2 flex-wrap text-sm">
+        <div className="flex items-center gap-2 flex-wrap text-base sm:text-sm">
           {([["free", "Volné", n.free], ["used", "Použité", n.used], ["void", "Zrušené", n.void]] as const).map(([k, t, c]) => (
             <button key={k} type="button" onClick={() => setShow({ ...show, [k]: !show[k] })} aria-pressed={show[k]}
               className={"h-8 px-3 rounded-full border " + (show[k] ? "border-gray-900 btn-primary" : "bg-white text-gray-600 border-gray-300")}>
@@ -190,14 +190,14 @@ export default function PromoAdmin({ onClose }: { onClose: () => void }) {
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-3 flex-wrap text-sm">
+        <div className="flex items-center gap-3 flex-wrap text-base sm:text-sm">
           <label className="flex items-center gap-2">Dávka:
             <select className="h-8 border border-brand-inkSoft/50 rounded-full px-2" value={filter} onChange={(e) => setFilter(e.target.value)}>
               <option value="">Všechny</option>
               {labels.map((l) => <option key={l} value={l}>{l}</option>)}
             </select>
           </label>
-          <span className="text-gray-500">Zobrazeno {shown.length} z {inBatch.length}</span>
+          <span className="text-gray-700 sm:text-gray-500">Zobrazeno {shown.length} z {inBatch.length}</span>
           {printable.length > 0 && (
             <a
               className="h-8 px-3 rounded-full border border-brand-inkSoft/50 inline-flex items-center"
@@ -210,19 +210,19 @@ export default function PromoAdmin({ onClose }: { onClose: () => void }) {
           )}
         </div>
 
-        {loading && <p className="text-sm text-gray-400">Načítám…</p>}
-        {!loading && shown.length === 0 && <p className="text-sm text-gray-400">{rows.length === 0 ? "Zatím žádné kódy. Vytvoříte je v záložce „Vytvořit kódy“." : "Žádné kódy neodpovídají filtru."}</p>}
+        {loading && <p className="text-base sm:text-sm text-gray-600 sm:text-gray-400">Načítám…</p>}
+        {!loading && shown.length === 0 && <p className="text-base sm:text-sm text-gray-600 sm:text-gray-400">{rows.length === 0 ? "Zatím žádné kódy. Vytvoříte je v záložce „Vytvořit kódy“." : "Žádné kódy neodpovídají filtru."}</p>}
         <div className="space-y-1">
           {shown.map((r) => (
-            <div key={r.id} className="border-t border-gray-100 pt-1.5 text-sm">
+            <div key={r.id} className="border-t border-gray-100 pt-1.5 text-base sm:text-sm">
               <div className="flex items-center justify-between gap-3">
-                <span className={"font-mono flex-1 " + (r.status === "void" ? "text-gray-400 line-through" : "")}>{r.code}</span>
-                <span className={"text-right " + (r.status === "used" ? "text-gray-500" : r.status === "void" ? "text-gray-400" : "text-green-700")}>{STATUS_LABEL[r.status]}{r.usedAt ? " " + fmtD(r.usedAt) : ""}</span>
+                <span className={"font-mono flex-1 " + (r.status === "void" ? "text-gray-600 sm:text-gray-400 line-through" : "")}>{r.code}</span>
+                <span className={"text-right " + (r.status === "used" ? "text-gray-700 sm:text-gray-500" : r.status === "void" ? "text-gray-600 sm:text-gray-400" : "text-green-700")}>{STATUS_LABEL[r.status]}{r.usedAt ? " " + fmtD(r.usedAt) : ""}</span>
                 {(r.status === "active" || r.status === "reserved") && (
-                  <button onClick={() => voidOne(r.id)} className="text-xs underline text-gray-500">Zrušit</button>
+                  <button onClick={() => voidOne(r.id)} className="text-sm sm:text-xs underline text-gray-700 sm:text-gray-500">Zrušit</button>
                 )}
               </div>
-              <div className="text-xs text-gray-500">
+              <div className="text-sm sm:text-xs text-gray-700 sm:text-gray-500">
                 {r.kind === "percent" ? r.value + " %" : "kurz za " + r.value + " Kč"} · {SCOPE_LABEL[r.scope]} · do {fmtD(r.expiresAt)}{r.bookingId ? " · jen na termín" : ""}{r.label ? " · " + r.label : ""}{r.usedEmail ? " · použil(a) " + r.usedEmail : ""}
               </div>
             </div>
