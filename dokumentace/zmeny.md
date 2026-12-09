@@ -6,6 +6,12 @@ Historie do 13. 8. 2026 je zpětně sepsaná souhrnně (podle dokončených úko
 
 ---
 
+## 2026-12-09 — Veřejný kalendář pro zákazníky: větší měsíc a box vybraného dne (PR čeká na sloučení Milanem)
+- **Proč:** zákaznické stránky mají mít stejný nový design a stejný vzor jako admin (měsíc nahoře, vybraný den pod ním), s velkými ovladači pro mobil.
+- **Co:** měsíc je širší (až 576 px) a buňky větší (48 až 56 px, číslo 16 px). Klepnutí na den ho vybere a pod mřížkou se ukáže box: „Dopoledne (8–12 h): volno / rezervováno / čeká na schválení“, „Odpoledne (12–20 h): …“ a zlaté tlačítko „Požádat o rezervaci na tento den“ (otevře formulář s předvyplněným dnem jako dřív). Minulé dny jsou vybratelné, box řekne „Tento den už uplynul.“ Stav není jen barvou: je i v textu boxu a v popisku buňky. Větší přepínač Týden/Měsíc/Kvartál/Rok, šipky (44 px) a tlačítka. Opravena tenká svislá čára uprostřed dnů (půlky dne se nedotýkaly). Týden, Kvartál a Rok se chovají jako dřív (klepnutí na den rovnou otevře formulář).
+- **Bezpečnost (posouzeno):** beze změny. Veřejný kalendář dál dostává ze serveru jen obsazenost (bez názvů a kontaktů), box ukazuje jen stav dopoledne a odpoledne. Žádné nové API, formulář a jeho ověření na serveru beze změny.
+- **Ověřeno:** v prohlížeči s napodobeným API na 360 a 1280 px: nic nepřetéká, box ukazuje správný stav, čára zmizela. Na skutečném telefonu zatím ne.
+
 ## 2026-12-08 — Admin: měsíc jako výchozí pohled + box vybraného dne, širší kalendář na monitoru, větší menu v hlavičce (PR čeká na sloučení Milanem)
 - **Proč:** návrh UX (vzor „měsíční mřížka nahoře, seznam vybraného dne pod ní“: Mantine MobileMonthView, LG kalendář, Google Calendar) a pravidlo čitelnosti v DESIGN.md.
 - **Co:** admin se otevírá na měsíci. Klepnutí na den ho vybere (zvýrazněný rámeček) a pod mřížkou se ukáže box dne: seznam rezervací s časem a místem (klepnutí = detail), tlačítka „Přidat rezervaci“ a „Otevřít den“; prázdný den = „Volno celý den.“ Obsazený den má kromě barvy i tečku (stav není jen barvou) a buňka má popisek pro čtečky. Buňky měsíce jsou na mobilu 48 px, na monitoru až 80 px. Na velmi širokém monitoru (od 1536 px) jsou karty vpravo (Žádosti, Doklad, Poukazy…) ve dvou sloupcích. Menu v hlavičce zákaznických stránek (Rezervace, Kurzy, Přihlásit): 18 px na mobilu, výška 44 px, tmavší text.
