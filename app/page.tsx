@@ -95,6 +95,7 @@ export default function PublicPage() {
   const [view, setView] = useState<ViewMode>("month");
   const [anchor, setAnchor] = useState(new Date());
   const [showForm, setShowForm] = useState(false);
+  const [selectedDay, setSelectedDay] = useState<string>(() => iso(new Date()));
   const [resource, setResource] = useState<ResourceId>("atelier");
   const [date, setDate] = useState("");
   const [startTime, setStartTime] = useState("08:00");
@@ -126,7 +127,7 @@ export default function PublicPage() {
     });
   }
 
-  function renderDayCell(d: Date, tall: boolean, showNumber: boolean) {
+  function renderDayCell(d: Date, tall: boolean, showNumber: boolean, selectMode = false) {
     const past = iso(d) < todayISO;
     const halves = dayHalves(d);
     const title = past
@@ -136,21 +137,25 @@ export default function PublicPage() {
       <button
         type="button"
         disabled={past}
-        onClick={() => startBookingFor(d)}
+        onClick={() => (selectMode ? setSelectedDay(iso(d)) : startBookingFor(d))}
         title={title}
-        className={`relative overflow-hidden w-full ${tall ? "h-10 rounded-md text-xs" : "aspect-square rounded-sm text-[10px]"} flex items-center justify-center ${
-          past ? "opacity-40 cursor-default" : "hover:ring-2 hover:ring-gray-300"
-        }`}
+        aria-label={`${d.getDate()}. ${d.getMonth() + 1}. dopoledne ${HALF_STYLE[halves[0]].label}, odpoledne ${HALF_STYLE[halves[1]].label}`}
+        aria-pressed={selectMode ? iso(d) === selectedDay : undefined}
+        className={`relative overflow-hidden w-full ${
+          selectMode ? "h-12 sm:h-14 rounded-md text-base" : tall ? "h-10 rounded-md text-xs" : "aspect-square rounded-sm text-[10px]"
+        } flex items-center justify-center ${
+          selectMode && iso(d) === selectedDay ? "ring-2 ring-brand-sea ring-offset-1" : ""
+        } ${past ? "opacity-40 cursor-default" : "hover:ring-2 hover:ring-gray-300"}`}
       >
         {halves.map((h, i) => (
           <span
             key={i}
             aria-hidden="true"
-            className={`absolute top-0 bottom-0 ${i === 0 ? "left-0" : "right-0"} w-1/2 ${HALF_STYLE[h].className}`}
+            className={`absolute top-0 bottom-0 ${i === 0 ? "left-0 w-[calc(50%+0.5px)]" : "right-0 w-1/2"} ${HALF_STYLE[h].className}`}
             style={HALF_STYLE[h].style}
           />
         ))}
-        <span className="relative text-gray-800">{showNumber ? d.getDate() + (tall ? "." : "") : ""}</span>
+        <span className={`relative text-gray-800 ${selectMode ? "font-medium" : ""}`}>{showNumber ? d.getDate() + (tall ? "." : "") : ""}</span>
       </button>
     );
   }
@@ -258,12 +263,12 @@ export default function PublicPage() {
       <div className="bg-white border border-gray-200 rounded-xl p-5">
         <div className="flex items-center justify-between flex-wrap gap-3 mb-1">
           <p className="font-medium">Obsazenost prostoru</p>
-          <div className="flex gap-1 bg-gray-100 rounded-md p-1 text-xs">
+          <div className="flex gap-1 bg-gray-100 rounded-md p-1 text-sm">
             {(["week", "month", "quarter", "year"] as ViewMode[]).map((v) => (
               <button
                 key={v}
                 onClick={() => setView(v)}
-                className={`h-7 px-2.5 rounded ${view === v ? "bg-white shadow-sm font-medium" : "text-gray-500"}`}
+                className={`h-10 sm:h-8 px-3 rounded ${view === v ? "bg-white shadow-sm font-medium" : "text-gray-700"}`}
               >
                 {v === "week" ? "Týden" : v === "month" ? "Měsíc" : v === "quarter" ? "Kvartál" : "Rok"}
               </button>
@@ -273,27 +278,27 @@ export default function PublicPage() {
         <div className="flex items-center gap-2 mb-1">
           <button
             onClick={() => setAnchor((a) => shiftAnchor(view, a, -1))}
-            className="h-7 w-7 rounded-full border border-brand-inkSoft/50 text-sm"
+            className="h-11 w-11 sm:h-10 sm:w-10 rounded-full border border-brand-inkSoft/50 text-lg"
             aria-label="Předchozí"
           >
             ‹
           </button>
-          <p className="text-sm font-medium text-gray-700">{publicRangeLabel(view, anchor)}</p>
+          <p className="text-base font-medium text-gray-800">{publicRangeLabel(view, anchor)}</p>
           <button
             onClick={() => setAnchor((a) => shiftAnchor(view, a, 1))}
-            className="h-7 w-7 rounded-full border border-brand-inkSoft/50 text-sm"
+            className="h-11 w-11 sm:h-10 sm:w-10 rounded-full border border-brand-inkSoft/50 text-lg"
             aria-label="Následující"
           >
             ›
           </button>
           <button
             onClick={() => setAnchor(new Date())}
-            className="h-7 px-2.5 rounded-full border border-brand-inkSoft/50 text-xs text-gray-500"
+            className="h-11 sm:h-10 px-4 rounded-full border border-brand-inkSoft/50 text-base sm:text-sm text-gray-700"
           >
             Dnes
           </button>
         </div>
-        <p className="text-sm text-gray-500 mb-4">
+        <p className="text-base sm:text-sm text-gray-700 sm:text-gray-500 mb-4">
           Každý den je rozdělený na dopoledne (levá půlka) a odpoledne (pravá půlka). Barvy dnů vysvětluje legenda pod kalendářem: nejsvětlejší je volno pro celý ateliér.
         </p>
 
@@ -312,7 +317,7 @@ export default function PublicPage() {
           <div
             className={`mb-4 grid gap-4 ${
               view === "month"
-                ? "grid-cols-1 max-w-xs"
+                ? "grid-cols-1 w-full max-w-xl"
                 : view === "quarter"
                 ? "grid-cols-1 sm:grid-cols-3"
                 : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
@@ -334,7 +339,7 @@ export default function PublicPage() {
                   {monthMatrix(year, month).map((week, wi) => (
                     <div key={wi} className={`grid grid-cols-7 ${view === "month" ? "gap-0.5" : "gap-1"}`}>
                       {week.map((d, di) =>
-                        d ? <div key={di}>{renderDayCell(d, false, view !== "year")}</div> : <div key={di} />
+                        d ? <div key={di}>{renderDayCell(d, false, view !== "year", view === "month")}</div> : <div key={di} />
                       )}
                     </div>
                   ))}
@@ -344,7 +349,37 @@ export default function PublicPage() {
           </div>
         )}
 
-        <div className="flex items-center gap-4 flex-wrap text-xs text-gray-500 mb-4">
+        {view === "month" && (() => {
+          const sel = new Date(selectedDay + "T12:00:00");
+          const selPast = selectedDay < todayISO;
+          const halves = dayHalves(sel);
+          return (
+            <section aria-live="polite" className="mb-4 w-full max-w-xl rounded-xl border border-gray-200 bg-gray-50 p-4">
+              <h2 className="text-lg font-medium mb-2">
+                {DAY_NAMES[sel.getDay()]} {sel.getDate()}. {sel.getMonth() + 1}. {sel.getFullYear()}
+              </h2>
+              <ul className="space-y-1.5 mb-3 text-base">
+                {["Dopoledne (8–12 h)", "Odpoledne (12–20 h)"].map((label, i) => (
+                  <li key={label} className="flex items-center gap-2">
+                    <span aria-hidden="true" className={`w-3 h-3 rounded-sm shrink-0 ${HALF_STYLE[halves[i]].className}`} style={HALF_STYLE[halves[i]].style} />
+                    <span>
+                      {label}: <strong className="font-medium">{HALF_STYLE[halves[i]].label}</strong>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {selPast ? (
+                <p className="text-base text-gray-700">Tento den už uplynul.</p>
+              ) : (
+                <button type="button" onClick={() => startBookingFor(sel)} className="h-11 px-5 text-base btn-primary">
+                  Požádat o rezervaci na tento den
+                </button>
+              )}
+            </section>
+          );
+        })()}
+
+        <div className="flex items-center gap-x-4 gap-y-2 flex-wrap text-sm text-gray-700 mb-4">
           {(["free", "taken", "pending"] as HalfDayState[]).map((k) => (
             <span key={k} className="flex items-center gap-1.5">
               <span className={`w-2.5 h-2.5 rounded-sm inline-block ${HALF_STYLE[k].className}`} style={HALF_STYLE[k].style} /> {HALF_STYLE[k].label}
@@ -353,7 +388,7 @@ export default function PublicPage() {
         </div>
         <button
           onClick={() => setShowForm((s) => !s)}
-          className="h-10 px-4 rounded-full border border-brand-inkSoft/50 text-sm hover:bg-gray-50"
+          className="h-11 px-5 rounded-full border border-brand-inkSoft/50 text-base hover:bg-gray-50"
         >
           Požádat o rezervaci
         </button>
